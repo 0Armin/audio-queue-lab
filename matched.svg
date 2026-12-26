@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" role="img">
+<title>One recorded stall pattern replayed on the S24 FE, two passes per setting</title>
+<rect width="980" height="470" fill="#f3f6f7"/>
+<g font-family="Arial,sans-serif" fill="#17344a">
+<text x="26" y="38" font-size="25">S24 FE   /   One player, same recorded interruptions</text>
+<text x="26" y="66" font-size="15">Each dot is one pass. Labels show the two-pass mean in milliseconds.</text>
+<text x="26" y="108" font-size="15">Packet · bitrate</text>
+<text x="212" y="108" font-size="16">Median queue</text>
+<text x="212" y="129" font-size="12">0</text>
+<text x="371" y="129" font-size="12">60</text>
+<text x="460" y="108" font-size="16">Missing PCM over 12 s</text>
+<text x="460" y="129" font-size="12">0</text>
+<text x="619" y="129" font-size="12">900</text>
+<text x="708" y="108" font-size="16">Trimmed PCM over 12 s</text>
+<text x="708" y="129" font-size="12">0</text>
+<text x="867" y="129" font-size="12">900</text>
+<text x="26" y="153" font-size="16">8 ms output buffer</text>
+<text x="26" y="187" font-size="15">20 ms · 128 kbps</text>
+<path d="M212 182h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="370.80" cy="178" r="4.3" fill="#235b91"/>
+<circle cx="369.82" cy="186" r="4.3" fill="#235b91"/>
+<text x="402" y="187" font-size="15">53.4</text>
+<path d="M460 182h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="507.68" cy="178" r="4.3" fill="#235b91"/>
+<circle cx="505.12" cy="186" r="4.3" fill="#235b91"/>
+<text x="650" y="187" font-size="15">234.6</text>
+<path d="M708 182h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="745.92" cy="178" r="4.3" fill="#235b91"/>
+<circle cx="743.39" cy="186" r="4.3" fill="#235b91"/>
+<text x="898" y="187" font-size="15">185.3</text>
+<text x="26" y="222" font-size="15">10 ms · 128 kbps</text>
+<path d="M212 217h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="348.09" cy="213" r="4.3" fill="#007668"/>
+<circle cx="348.59" cy="221" r="4.3" fill="#007668"/>
+<text x="402" y="222" font-size="15">46.0</text>
+<path d="M460 217h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="573.52" cy="213" r="4.3" fill="#007668"/>
+<circle cx="566.73" cy="221" r="4.3" fill="#007668"/>
+<text x="650" y="222" font-size="15">556.8</text>
+<path d="M708 217h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="816.91" cy="213" r="4.3" fill="#007668"/>
+<circle cx="808.19" cy="221" r="4.3" fill="#007668"/>
+<text x="898" y="222" font-size="15">528.6</text>
+<text x="26" y="257" font-size="15">10 ms · 176 kbps</text>
+<path d="M212 252h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="347.74" cy="248" r="4.3" fill="#007668"/>
+<circle cx="347.62" cy="256" r="4.3" fill="#007668"/>
+<text x="402" y="257" font-size="15">45.7</text>
+<path d="M460 252h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="576.28" cy="248" r="4.3" fill="#007668"/>
+<circle cx="564.67" cy="256" r="4.3" fill="#007668"/>
+<text x="650" y="257" font-size="15">558.6</text>
+<path d="M708 252h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="818.09" cy="248" r="4.3" fill="#007668"/>
+<circle cx="806.20" cy="256" r="4.3" fill="#007668"/>
+<text x="898" y="257" font-size="15">526.6</text>
+<text x="26" y="295" font-size="16">16 ms output buffer</text>
+<text x="26" y="329" font-size="15">20 ms · 128 kbps</text>
+<path d="M212 324h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="376.69" cy="320" r="4.3" fill="#235b91"/>
+<circle cx="375.82" cy="328" r="4.3" fill="#235b91"/>
+<text x="402" y="329" font-size="15">55.4</text>
+<path d="M460 324h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="568.92" cy="320" r="4.3" fill="#235b91"/>
+<circle cx="582.10" cy="328" r="4.3" fill="#235b91"/>
+<text x="650" y="329" font-size="15">584.0</text>
+<path d="M708 324h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="806.64" cy="320" r="4.3" fill="#235b91"/>
+<circle cx="819.26" cy="328" r="4.3" fill="#235b91"/>
+<text x="898" y="329" font-size="15">530.7</text>
+<text x="26" y="364" font-size="15">10 ms · 128 kbps</text>
+<path d="M212 359h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="354.70" cy="355" r="4.3" fill="#007668"/>
+<circle cx="354.78" cy="363" r="4.3" fill="#007668"/>
+<text x="402" y="364" font-size="15">48.1</text>
+<path d="M460 359h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="624.84" cy="355" r="4.3" fill="#007668"/>
+<circle cx="626.65" cy="363" r="4.3" fill="#007668"/>
+<text x="650" y="364" font-size="15">838.0</text>
+<path d="M708 359h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="867.88" cy="355" r="4.3" fill="#007668"/>
+<circle cx="868.20" cy="363" r="4.3" fill="#007668"/>
+<text x="898" y="364" font-size="15">809.2</text>
+<text x="26" y="399" font-size="15">10 ms · 176 kbps</text>
+<path d="M212 394h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="354.26" cy="390" r="4.3" fill="#007668"/>
+<circle cx="353.36" cy="398" r="4.3" fill="#007668"/>
+<text x="402" y="399" font-size="15">47.8</text>
+<path d="M460 394h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="625.23" cy="390" r="4.3" fill="#007668"/>
+<circle cx="622.71" cy="398" r="4.3" fill="#007668"/>
+<text x="650" y="399" font-size="15">829.1</text>
+<path d="M708 394h178" stroke="#c4d2d7" stroke-width="2"/>
+<circle cx="867.89" cy="390" r="4.3" fill="#007668"/>
+<circle cx="865.14" cy="398" r="4.3" fill="#007668"/>
+<text x="898" y="399" font-size="15">801.5</text>
+<text x="26" y="453" font-size="14">Columns have separate scales. Missing and discarded audio can overlap. Queue estimates exclude speaker latency.</text>
+</g></svg>

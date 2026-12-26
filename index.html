@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebRTC audio buffer study</title>
+<style>
+*{box-sizing:border-box}body{margin:8vh auto;padding:0 20px;max-width:780px;background:#10171d;color:#eef6fa;font:16px/1.5 system-ui}
+small,th{color:#8adfc8;letter-spacing:.08em}h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:14px 0}
+p{color:#b4c6d2}section{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+article{flex:1;background:#1a2934;padding:16px;border-radius:10px;min-width:132px}
+b{display:block;font:600 32px monospace}button,select{background:#263946;border:0;border-radius:7px;padding:12px;color:inherit;font:inherit;cursor:pointer}
+#start{background:#95e4cc;color:#0f2624;font-weight:bold}:disabled{opacity:.5;cursor:default}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 4px;border-bottom:1px solid #314653}th{font-size:13px}
+</style>
+<main><small>WEBRTC / AUDIO LOOPBACK</small>
+<h1>What happens at zero delay?</h1>
+<p>Compare the default receiver with a requested jitter buffer target of 0 ms. Four trials play a quiet continuous tone for about 2½ minutes. Keep this tab visible. No microphone or remote server is needed.</p>
+<section><select id="order" aria-label="Trial order"><option value="ABBA">Default first · ABBA</option><option value="BAAB">Zero first · BAAB</option></select>
+<button id="start">Run study</button><button id="stop" disabled>Stop</button><button id="save" disabled>Save JSON</button></section>
+<div role="status" id="status">Ready</div>
+<section><article>Actual · ms<b id="actualMs">—</b></article><article>Target · ms<b id="targetMs">—</b></article><article>Minimum · ms<b id="minimumMs">—</b></article></section>
+<table><thead><tr><th>Trial</th><th>Setting</th><th>Median ms</th><th>P95 ms</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Values describe time in the receiver jitter buffer. Speaker output delay is outside this measurement.</p></main>
+<script src="probe.js"></script></html>

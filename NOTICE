@@ -1,0 +1,21 @@
+Audio Queue Lab
+Copyright 2026 Armin (GitHub @0Armin)
+https://github.com/0Armin/audio-queue-lab
+
+The original software, including probes, analysis scripts, tests, build
+configuration and automation, is licensed under Apache License 2.0 (LICENSE).
+
+The original documentation, figures and data compilation are licensed under
+Creative Commons Attribution 4.0 International (LICENSES/CC-BY-4.0.txt)
+to the extent that copyright or similar rights apply.
+https://creativecommons.org/licenses/by/4.0/
+
+Suggested attribution for reused research material
+Audio Queue Lab by Armin (@0Armin), https://github.com/0Armin/audio-queue-lab,
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+Identify changes to adapted material.
+
+These terms do not restrict use of bare facts, ideas or methods. External
+software and standards, including libopus and the Android SDK, retain their
+own terms. Their implementations are not distributed here. License texts
+are provided under their respective publishers' terms.

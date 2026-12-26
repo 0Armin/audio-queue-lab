@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="405" viewBox="0 0 960 405">
+<title>Forty scored Wi-Fi pulse delays in chronological order</title>
+<rect width="960" height="405" fill="#fafbf9"/>
+<g font-family="system-ui,sans-serif" fill="#182f39" font-size="15">
+<text x="28" y="38" font-size="25" font-weight="700">From UDP send to laptop microphone</text>
+<text x="28" y="66" >Each dot represents one matched pulse. Horizontal lines mark block medians.</text>
+<text x="64" y="320" text-anchor="end">140</text>
+<path d="M75 315h850" stroke="#d7dfdc"/>
+<text x="64" y="280" text-anchor="end">145</text>
+<path d="M75 275h850" stroke="#d7dfdc"/>
+<text x="64" y="240" text-anchor="end">150</text>
+<path d="M75 235h850" stroke="#d7dfdc"/>
+<text x="64" y="200" text-anchor="end">155</text>
+<path d="M75 195h850" stroke="#d7dfdc"/>
+<text x="64" y="160" text-anchor="end">160</text>
+<path d="M75 155h850" stroke="#d7dfdc"/>
+<text x="64" y="120" text-anchor="end">165</text>
+<path d="M75 115h850" stroke="#d7dfdc"/>
+<text x="175" y="100" text-anchor="middle" font-weight="600">Control · 148.2 ms</text>
+<path d="M77 249.43599999999992h198" stroke="#974017" stroke-width="2"/>
+<circle cx="86" cy="250.4079999999999" r="4.6" fill="#974017"/>
+<circle cx="106" cy="134.2159999999999" r="4.6" fill="#974017"/>
+<circle cx="126" cy="254.72000000000003" r="4.6" fill="#974017"/>
+<circle cx="146" cy="238.0" r="4.6" fill="#974017"/>
+<circle cx="166" cy="264.328" r="4.6" fill="#974017"/>
+<circle cx="186" cy="248.46399999999994" r="4.6" fill="#974017"/>
+<circle cx="206" cy="270.712" r="4.6" fill="#974017"/>
+<circle cx="226" cy="265.576" r="4.6" fill="#974017"/>
+<circle cx="246" cy="237.42399999999998" r="4.6" fill="#974017"/>
+<circle cx="266" cy="246.16000000000008" r="4.6" fill="#974017"/>
+<text x="175" y="345" text-anchor="middle">Block 1</text>
+<text x="388" y="100" text-anchor="middle" font-weight="600">Reserve · 151.3 ms</text>
+<path d="M290 224.7800000000002h198" stroke="#006951" stroke-width="2"/>
+<circle cx="299" cy="197.84799999999996" r="4.6" fill="#006951"/>
+<circle cx="319" cy="221.3520000000001" r="4.6" fill="#006951"/>
+<circle cx="339" cy="228.20800000000008" r="4.6" fill="#006951"/>
+<circle cx="359" cy="211.07999999999993" r="4.6" fill="#006951"/>
+<circle cx="379" cy="192.51999999999998" r="4.6" fill="#006951"/>
+<circle cx="399" cy="215.7840000000001" r="4.6" fill="#006951"/>
+<circle cx="419" cy="231.92000000000007" r="4.6" fill="#006951"/>
+<circle cx="439" cy="243.74399999999991" r="4.6" fill="#006951"/>
+<circle cx="459" cy="236.192" r="4.6" fill="#006951"/>
+<circle cx="479" cy="250.904" r="4.6" fill="#006951"/>
+<text x="388" y="345" text-anchor="middle">Block 2</text>
+<text x="601" y="100" text-anchor="middle" font-weight="600">Reserve · 151.4 ms</text>
+<path d="M503 223.48800000000006h198" stroke="#006951" stroke-width="2"/>
+<circle cx="512" cy="265.24" r="4.6" fill="#006951"/>
+<circle cx="532" cy="264.55999999999995" r="4.6" fill="#006951"/>
+<circle cx="552" cy="281.0" r="4.6" fill="#006951"/>
+<circle cx="572" cy="212.4559999999999" r="4.6" fill="#006951"/>
+<circle cx="592" cy="215.68000000000006" r="4.6" fill="#006951"/>
+<circle cx="612" cy="231.29600000000005" r="4.6" fill="#006951"/>
+<circle cx="632" cy="236.88799999999992" r="4.6" fill="#006951"/>
+<circle cx="652" cy="136.07999999999993" r="4.6" fill="#006951"/>
+<circle cx="672" cy="147.67200000000003" r="4.6" fill="#006951"/>
+<circle cx="692" cy="167.5519999999999" r="4.6" fill="#006951"/>
+<text x="601" y="345" text-anchor="middle">Block 3</text>
+<text x="814" y="100" text-anchor="middle" font-weight="600">Control · 147.6 ms</text>
+<path d="M716 254.01999999999998h198" stroke="#974017" stroke-width="2"/>
+<circle cx="725" cy="235.38400000000001" r="4.6" fill="#974017"/>
+<circle cx="745" cy="253.96800000000007" r="4.6" fill="#974017"/>
+<circle cx="765" cy="278.48800000000006" r="4.6" fill="#974017"/>
+<circle cx="785" cy="273.39200000000005" r="4.6" fill="#974017"/>
+<circle cx="805" cy="253.86400000000003" r="4.6" fill="#974017"/>
+<circle cx="825" cy="264.1600000000001" r="4.6" fill="#974017"/>
+<circle cx="845" cy="270.5920000000001" r="4.6" fill="#974017"/>
+<circle cx="865" cy="251.76" r="4.6" fill="#974017"/>
+<circle cx="885" cy="252.62400000000002" r="4.6" fill="#974017"/>
+<circle cx="905" cy="254.0719999999999" r="4.6" fill="#974017"/>
+<text x="814" y="345" text-anchor="middle">Block 4</text>
+<text x="28" y="384" >Time in ms · One Samsung phone · Includes uncalibrated microphone delay · Block boundaries excluded</text>
+</g></svg>

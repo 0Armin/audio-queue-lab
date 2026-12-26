@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this release if you use the analyses, measurements or figures."
+type: software
+title: "Audio Queue Lab: Packet duration and playback under Wi-Fi stalls"
+authors:
+  - name: "Armin (@0Armin)"
+    website: "https://github.com/0Armin"
+version: "0.1.0"
+date-released: 2026-12-26
+repository-code: "https://github.com/0Armin/audio-queue-lab"
+url: "https://github.com/0Armin/audio-queue-lab/releases/tag/v0.1.0"
+license:
+  - Apache-2.0
+  - CC-BY-4.0

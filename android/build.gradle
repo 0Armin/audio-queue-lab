@@ -1,0 +1,17 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.13.0' }
+}
+apply plugin: 'com.android.application'
+android {
+    namespace 'dev.audioqueue.probe'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'dev.audioqueue.probe'
+        minSdk 29
+        targetSdk 36
+        versionCode 1
+        versionName '1'
+    }
+}
+repositories { google(); mavenCentral() }
