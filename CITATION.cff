@@ -3,10 +3,13 @@ message: "Please cite this release if you use the analyses, measurements or figu
 type: software
 title: "Audio Queue Lab: Packet duration and playback under Wi-Fi stalls"
 authors:
-  - name: "Armin (@0Armin)"
+  - given-names: "Armin"
+    alias: "0Armin"
     website: "https://github.com/0Armin"
+abstract: "Measurements and offline models of playback queues, missing samples and trimming during packet delivery stalls on Android."
+keywords: [audio, Android, Opus, buffering, WebRTC]
 version: "0.1.0"
-date-released: 2026-12-26
+date-released: "2026-12-26"
 repository-code: "https://github.com/0Armin/audio-queue-lab"
 url: "https://github.com/0Armin/audio-queue-lab/releases/tag/v0.1.0"
 license:

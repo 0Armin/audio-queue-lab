@@ -17,6 +17,10 @@ STUDIES = {
     'capture_study': ['data/capture_summary.csv'],
     'duration_study': ['data/duration/'+name+'.csv' for name in ('summary','windows','events')],
     'matched_study': ['data/matched/'+name+'.csv' for name in ('summary','windows','check','clip/summary')] + ['docs/figures/matched.svg'],
+    'plot': ['docs/figures/trace.svg', 'docs/figures/reverse.svg'],
+    'reserve_plot': ['docs/figures/reserve.svg'],
+    'wifi_plot': ['docs/figures/wifi.svg'],
+    'fixed_budget': ['data/fixed_budget.csv', 'data/fixed_phases.csv'],
     'overview': ['docs/figures/replay.svg', 'docs/figures/windows.svg'],
 }
 
@@ -30,7 +34,14 @@ def main():
         for folder in ('controller','data','analysis'):
             shutil.copytree(ROOT/folder, work/folder, ignore=shutil.ignore_patterns('__pycache__'))
         (work/'docs/figures').mkdir(parents=True)
-        for name, outputs in [('test_analysis',[]), *STUDIES.items()]:
+        classes = work / 'classes'
+        classes.mkdir()
+        sources = [work / 'controller' / f'{name}.java' for name in ('BurstReserve', 'ReserveTest')]
+        subprocess.run(['javac', '-d', classes, *sources], cwd=work, check=True)
+        subprocess.run(['java', '-ea', '-cp', classes, 'dev.audioqueue.control.ReserveTest'],
+                       cwd=work, check=True)
+        checks = ('test_analysis', 'test_fixed_budget', 'analyze', 'replay', 'reserve', 'wifi')
+        for name, outputs in [*((script, []) for script in checks), *STUDIES.items()]:
             for output in outputs:
                 (work/output).unlink(missing_ok=True)
             subprocess.run([sys.executable,'-B','analysis/'+name+'.py'],cwd=work,check=True)

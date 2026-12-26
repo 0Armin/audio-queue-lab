@@ -27,7 +27,7 @@ def save(name, title, height, elements):
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 {height}" role="img">',
            f'<title>{title}</title>', box(0, 0, 920, height, '#f3f6f7', 14),
            '<g font-family="Arial, Helvetica, sans-serif">', *elements, '</g></svg>']
-    (ROOT / 'docs/figures' / name).write_text('\n'.join(svg), encoding='utf8')
+    (ROOT / 'docs/figures' / name).write_text('\n'.join(svg), encoding='utf8', newline='\n')
 
 
 def replay():

@@ -69,7 +69,7 @@ def figure(result):
                 svg.append(f'<rect x="{x}" y="{row-12}" width="{158*value/peaks[j]:.2f}" height="12" fill="{color}"/>')
                 label(x+164,row,f'{value:.1f}')
     label(26,617,'Fill estimates buffered audio. Missing and trimmed time describe separate failure modes. Speaker delay is unmeasured.',14)
-    (ROOT/'docs/figures/model.svg').write_text('\n'.join(svg+['</g></svg>']),encoding='utf8')
+    (ROOT/'docs/figures/model.svg').write_text('\n'.join(svg+['</g></svg>']),encoding='utf8', newline='\n')
 
 
 if __name__ == '__main__':

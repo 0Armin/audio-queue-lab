@@ -121,7 +121,7 @@ def chart(root,rows):
         x=212+j*248
         label(x,108,titles[j],16)
         label(x,129,'0',12)
-        label(x+159,129,limits[j],12)
+        svg.append(f'<text x="{x+178}" y="129" font-size="12" text-anchor="end">{limits[j]}</text>')
     for section,ms in enumerate((8,16)):
         top=153+section*142
         label(26,top,f'{ms} ms output buffer',16)
@@ -138,7 +138,7 @@ def chart(root,rows):
                     svg.append(f'<circle cx="{x+178*v/limits[j]:.2f}" cy="{y+dy}" r="4.3" fill="{color}"/>')
                 label(x+190,y+5,round(mean(vals),1))
     label(26,453,'Columns have separate scales. Missing and discarded audio can overlap. Queue estimates exclude speaker latency.',14)
-    (root.parent.parent/'docs/figures/matched.svg').write_text('\n'.join(svg+['</g></svg>']),encoding='utf8')
+    (root.parent.parent/'docs/figures/matched.svg').write_text('\n'.join(svg+['</g></svg>']),encoding='utf8', newline='\n')
 
 
 def main():

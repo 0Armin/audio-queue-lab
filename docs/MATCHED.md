@@ -1,6 +1,6 @@
-# Does the packet-duration tradeoff survive a controlled replay?
+# Two player configurations on the same arrival schedule
 
-**Yes, on this difficult schedule.** At equal bitrate, 10 ms packets reduced median queue estimates by about 7 ms at both fixed output sizes. They also produced more missing PCM and more discarded samples on both passes at each size. The earlier [live comparison](DURATION.md) had different active track sizes. This experiment shows that unequal track sizes alone cannot explain the difference. It does not determine why the original delivery gaps happened.
+At equal bitrate, the 10 ms configuration had about 7 ms less estimated fill at both fixed output sizes. It also had more missing PCM and discarded samples on both passes at each size. Changing packet duration changed the effective controller thresholds and smoothing rate. The [fixed-budget simulation](FIXED_BUDGET.md) examines a simpler policy on four recordings. The earlier [live comparison](DURATION.md) had different active track sizes. This experiment shows that unequal track sizes alone cannot explain the difference. It does not determine why the original delivery gaps happened.
 
 ![Queue, missing PCM and trimming in two passes](figures/matched.svg)
 

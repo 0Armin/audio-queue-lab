@@ -13,7 +13,7 @@ Both players used the adaptive reserve. The 20 ms stream always used the 128 kbp
 | 3 | 176 kbps | 47.59 / 52.28 | 795 / 257 | 786 / 223 | 1 / 0 | 17 of 22 |
 | 4 | 176 kbps | 33.86 / 38.80 | 19 / 20 | 16 / 21 | 0 / 0 | 21 of 22 |
 
-Only the first two trials isolate the packet-duration setting at equal nominal bitrate. The second pair also changes bitrate. Trial order is fixed across bitrate settings, so differences between pairs cannot be attributed to bitrate. The two lanes carry different packet counts and overhead. Each nominal second uses the median of available packet observations per lane. Windows within a trial are correlated. The median of paired differences need not equal a difference of whole-trial medians.
+Only the first two trials used equal nominal bitrates. Packet duration also changes the controller thresholds and smoothing rate in every trial. The second pair also changes bitrate. Trial order is fixed across bitrate settings, so differences between pairs cannot be attributed to bitrate. The two lanes carry different packet counts and overhead. Each nominal second uses the median of available packet observations per lane. Windows within a trial are correlated. The median of paired differences need not equal a difference of whole-trial medians.
 
 ## Where the difficult runs differ
 

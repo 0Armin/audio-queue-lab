@@ -42,4 +42,4 @@ for tick in range(0,31,5):
     label(75+tick*29,635,str(tick),'text-anchor="middle"')
 label(75,666,'Seconds after warm-up · Each point summarizes 100 packets. Overlapping lines can hide matching values.')
 svg.append('</g></svg>')
-(Path(__file__).resolve().parents[1] / 'docs/figures' / 'reserve.svg').write_text('\n'.join(svg),encoding='utf-8')
+(Path(__file__).resolve().parents[1] / 'docs/figures' / 'reserve.svg').write_text('\n'.join(svg),encoding='utf-8', newline='\n')

@@ -7,13 +7,13 @@
 <text x="26" y="108" font-size="15">Packet · bitrate</text>
 <text x="212" y="108" font-size="16">Median queue</text>
 <text x="212" y="129" font-size="12">0</text>
-<text x="371" y="129" font-size="12">60</text>
+<text x="390" y="129" font-size="12" text-anchor="end">60</text>
 <text x="460" y="108" font-size="16">Missing PCM over 12 s</text>
 <text x="460" y="129" font-size="12">0</text>
-<text x="619" y="129" font-size="12">900</text>
+<text x="638" y="129" font-size="12" text-anchor="end">900</text>
 <text x="708" y="108" font-size="16">Trimmed PCM over 12 s</text>
 <text x="708" y="129" font-size="12">0</text>
-<text x="867" y="129" font-size="12">900</text>
+<text x="886" y="129" font-size="12" text-anchor="end">900</text>
 <text x="26" y="153" font-size="16">8 ms output buffer</text>
 <text x="26" y="187" font-size="15">20 ms · 128 kbps</text>
 <path d="M212 182h178" stroke="#c4d2d7" stroke-width="2"/>

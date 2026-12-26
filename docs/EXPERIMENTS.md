@@ -51,7 +51,7 @@ Each row summarizes one nominal 30-second tone window. The [pilot data](../data/
 
 Can the same phone sustain small AudioTrack buffers when PCM is always available? The [standalone Android probe](../probes/android/README.md) played a generated tone through the built-in speaker. Bluetooth was disabled. The initial Bluetooth attempt was stopped before completion and excluded. No comparison of speaker and Bluetooth quality is possible.
 
-| Active buffer | Trial numbers | Measured seconds | Underruns | P95 blocking write time in each trial |
+| Active buffer | Trial numbers | Total seconds across two 15 s trials | Underruns | P95 blocking write time in each trial |
 |---|---|---:|---:|---|
 | 8 ms | 1, 6 | 30.001 | 0 | 4.498 / 4.480 ms |
 | 12 ms | 2, 5 | 30.006 | 0 | 4.454 / 4.519 ms |

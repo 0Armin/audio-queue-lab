@@ -1,19 +1,25 @@
 # Audio Queue Lab
 
 [![Reproduce results](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml)
-[Full study](docs/README.md) · [Measurements](data/) · [Run the analysis](#run-the-analysis) · [Cite](CITATION.cff)
+[Research plan](docs/PLAN.md) | [Full study](docs/README.md) · [Measurements](data/) · [Run the analysis](#run-the-analysis) · [Cite](CITATION.cff)
 
-We tried to get audio from a Windows PC to a Galaxy S24 FE faster. One change looked promising. When we halved the Opus packet duration, the phone kept about **7 ms less audio** waiting to play. The player reported zero pauses with either setting.
-
-Then we counted the samples the player needed but didn't have.
+The Galaxy S24 FE reported **zero hardware underruns and zero playback pauses** on four muted replay runs. Yet the player sometimes had too few decoded samples to fill a write. In the 10 ms configuration those shortages averaged 557 ms of audio over 12 seconds.
 
 ![At 20 ms, the queue averaged 53.4 ms and the shortfall was 234.6 ms. At 10 ms, the queue averaged 46.0 ms and the shortfall was 556.8 ms.](docs/figures/replay.svg)
 
-The shorter packets left **2.4 times as much audio missing**. We replayed the same difficult stretch of Wi-Fi traffic twice per setting, with the same bitrate and output buffer. The queue bars average the two run medians. The shortfall bars average the two 12-second totals. A shortfall of 557 ms means the missing samples would take that long to play. The replay ran muted, so we couldn't judge how audible those gaps would be.
+The 10 ms configuration ran short by **2.4 times as much** as the 20 ms configuration. We replayed the same difficult stretch of Wi-Fi traffic twice per setting, with the same bitrate and output buffer. The queue bars average the two run medians. The shortfall bars average the two 12-second totals. A shortfall of 557 ms means the missing samples would take that long to play. The replay ran muted, so we couldn't judge how audible those gaps would be.
 
 [Replay procedure](docs/MATCHED.md) · [Individual runs](data/matched/summary.csv)
 
-## How often did the shorter packets help?
+## What changed when we fixed the queue limit?
+
+The original player changed its trimming thresholds and smoothing rate with packet duration. We couldn't separate the effect of packet size from those policy changes. So we replayed four recorded arrival streams in a simpler simulation with six fixed limits and no adaptive controller.
+
+The result went the other way. At the same limit, 10 ms batches had **less missing audio in 22 of 24 comparisons** and tied in two. They also kept **more audio queued in all 24**. Those comparisons reuse four recordings. We still need to compare continuity at the same measured delay.
+
+[Fixed-budget results and assumptions](docs/FIXED_BUDGET.md) | [All comparisons](data/fixed_budget.csv)
+
+## How often was the live queue smaller?
 
 On live Wi-Fi, the 10 ms stream had a smaller queue in **74 of 88 seconds**. The second run was close. In the third, the shorter packets had a smaller queue for 17 seconds out of 22, yet the player ran short by 795 ms against 257 ms for the longer packets.
 
@@ -23,7 +29,7 @@ The two players ran together. Their output buffers could grow independently, and
 
 ## Could we keep more samples after a stall?
 
-When the queue fills up, the player discards some audio to catch up. We tried discarding only the amount above the limit. On the same replay, that cut the shortfall by **56.5%**, but added **7.27 ms** to the queue. We'd set a limit of 4 ms. The change gave back almost all the time we'd saved by shortening packets.
+When the queue fills up, the player discards some audio to catch up. We tried discarding only the amount above the limit. On the same replay, that cut the shortfall by **56.5%**, but added **7.27 ms** to the queue. We'd set a limit of 4 ms. That increase nearly matched the original difference between configurations.
 
 [Trimming experiment](docs/MATCHED.md#follow-up-on-the-same-phone) · [Four follow-up runs](data/matched/clip/summary.csv)
 

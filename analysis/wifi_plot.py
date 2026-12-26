@@ -33,4 +33,4 @@ for j in range(4):
     label(x+98,345,f'Block {j+1}', 'text-anchor="middle"')
 label(28,384,'Time in ms · One Samsung phone · Includes uncalibrated microphone delay · Block boundaries excluded')
 svg.append('</g></svg>')
-(Path(__file__).resolve().parents[1] / 'docs/figures' / 'wifi.svg').write_text('\n'.join(svg),encoding='utf-8')
+(Path(__file__).resolve().parents[1] / 'docs/figures' / 'wifi.svg').write_text('\n'.join(svg),encoding='utf-8', newline='\n')
