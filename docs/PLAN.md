@@ -16,6 +16,8 @@ The first release remains a record of what the phone did under two configuration
 
 ## 2. Compare controllers on development data
 
+The [first comparison](BASELINE.md) covers a fixed ring and a relative-delay quantile policy. The legacy and normalized Android controller comparisons remain open.
+
 Implement a fixed policy, the legacy controller, and an adaptive variant with the same absolute thresholds for both packet durations. Vary one feature at a time. Normalize smoothing by elapsed time using `alpha(dt) = 1 - (1 - alpha_ref)^(dt / 20 ms)`. Specify how simultaneous updates and resets work. Validate against constant and bursty synthetic inputs.
 
 Review the original adaptive playout papers before implementing a published comparison. Record the source, equation, assumptions, adaptation to continuous audio, and test vectors. A reference algorithm that only acts at talkspurt boundaries needs an explicit adaptation. Preserve both the original and adapted descriptions.

@@ -59,6 +59,8 @@ At both 8 and 16 ms output sizes, shorter packets reduced the median queue and i
 
 The replay held the hardware track size fixed. The software kept different amounts of audio in reserve because the trimming rule depends on packet duration. The smoothing filters also update once per packet. See the [fixed-budget control](FIXED_BUDGET.md) for the equations, a time-weighted comparison across four recordings and the [research plan](PLAN.md) for the validation criteria.
 
+The [recorded-lane study](BASELINE.md) reuses both live arrival streams and compares a relative-delay controller with the fixed ring at overlapping occupancy levels.
+
 ## 5. What can the player change?
 
 The [starvation test](STARVATION.md) caught a counter that accumulated empty reads across successful writes. Twelve scattered 4 ms gaps could trigger a flush intended for 48 ms of continuous starvation. Resetting the counter after a successful read stopped those early flushes in the replay. The original flushes discarded an unknown amount of audio.

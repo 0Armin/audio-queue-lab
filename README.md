@@ -19,6 +19,8 @@ The result went the other way. At the same limit, 10 ms batches had **less missi
 
 [Fixed-budget results and assumptions](docs/FIXED_BUDGET.md) | [All comparisons](data/fixed_budget.csv)
 
+At similar **measured occupancy**, two comparisons reversed and five had no fair match. A separate simulation using the actual 10 and 20 ms streams found a large benefit from an adaptive limit on just one of the four recordings. [See the comparison and its limits](docs/BASELINE.md)
+
 ## How often was the live queue smaller?
 
 On live Wi-Fi, the 10 ms stream had a smaller queue in **74 of 88 seconds**. The second run was close. In the third, the shorter packets had a smaller queue for 17 seconds out of 22, yet the player ran short by 795 ms against 257 ms for the longer packets.

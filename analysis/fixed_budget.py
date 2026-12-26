@@ -41,10 +41,12 @@ def schedule(run):
     return arms, excluded
 
 
-def simulate(times, packet, limit, phase, start=2_000_000, end=21_000_000):
+def simulate(times, packet, limit, phase, start=2_000_000, end=21_000_000, *, caps=None):
     """Apply reads before arrivals on ties. Charge events in [start, end)."""
     if not (0 <= start < end and 0 <= phase < 4 and 0 < packet <= limit):
         raise ValueError('Invalid simulation parameters')
+    if caps is not None and (len(caps) != len(times) or any(c < packet for c in caps)):
+        raise ValueError('Invalid arrival limits')
     read = (40 + phase) * 1000
     i = now = ring = area = consumed = dropped = 0
     missing = trimmed = streak = longest = 0
@@ -67,6 +69,8 @@ def simulate(times, packet, limit, phase, start=2_000_000, end=21_000_000):
                 longest = max(longest, streak)
             read += 4000
         else:
+            if caps is not None:
+                limit = caps[i]
             excess = max(0, ring + packet - limit)
             ring += packet - excess
             dropped += excess

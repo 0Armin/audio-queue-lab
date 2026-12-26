@@ -21,6 +21,7 @@ STUDIES = {
     'reserve_plot': ['docs/figures/reserve.svg'],
     'wifi_plot': ['docs/figures/wifi.svg'],
     'fixed_budget': ['data/fixed_budget.csv', 'data/fixed_phases.csv'],
+    'baseline': ['data/policies.csv', 'data/overlap.csv', 'data/paired_audit.csv'],
     'overview': ['docs/figures/replay.svg', 'docs/figures/windows.svg'],
 }
 
@@ -40,7 +41,7 @@ def main():
         subprocess.run(['javac', '-d', classes, *sources], cwd=work, check=True)
         subprocess.run(['java', '-ea', '-cp', classes, 'dev.audioqueue.control.ReserveTest'],
                        cwd=work, check=True)
-        checks = ('test_analysis', 'test_fixed_budget', 'analyze', 'replay', 'reserve', 'wifi')
+        checks = ('test_analysis', 'test_fixed_budget', 'test_baseline', 'analyze', 'replay', 'reserve', 'wifi')
         for name, outputs in [*((script, []) for script in checks), *STUDIES.items()]:
             for output in outputs:
                 (work/output).unlink(missing_ok=True)
