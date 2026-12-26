@@ -1,0 +1,11 @@
+# Comparing queue policies on recorded arrivals
+
+## Development protocol
+
+We keep the [paired batching control](FIXED_BUDGET.md) intact. A second analysis uses the actual socket arrival times for both lanes of each [live run](DURATION.md). Lane 0 carried 10 ms packets. Lane 1 carried 20 ms packets and its tick advances by two. A tick always represents 10 ms. Use each timestamp as recorded, with tick 200 of lane 0 as the common origin. Keep missing ticks missing. The first run lacks four 10 ms packets after warm-up. Neither stream is a new validation session.
+
+Compare policies **within each packet duration**. Both receive identical arrival events, 4 ms reads, writer phases, measurement window and oldest-sample clipping. Sweep fixed caps of 20, 24, 32, 40, 48 and 64 ms and adaptive quantiles of 0.50, 0.70, 0.85, 0.90, 0.95, 0.98 and 0.99. Report every setting including dominated points. Average the four phases inside each run. Report missing and trimmed PCM, longest short-read streak and time-weighted occupancy. The ring excludes decoder and hardware delay. At a given packet duration both policies have the same framing cost.
+
+For each run and duration, flag settings with another setting of the same policy using no more mean occupancy and no more missing PCM and improving at least one. Collapse identical points for comparison only. Connect consecutive nondominated points with straight segments, without a convex hull. Over the intersection of the two curves, integrate the adaptive minus fixed shortfall by trapezoids at all knots and divide by overlap width. Negative favors adaptive. Report overlap and all exclusions. With less than 4 ms of shared occupancy range, withhold the score. This development threshold is one writer burst. These are interpolated summaries, not observed performance at every intermediate latency.
+
+Keep the original paired comparison separate. As an audit, interpolate the original 20 ms curve at each original 10 ms occupancy without dropping dominated points. Never extrapolate. Report the raw difference and whether the corresponding fixed-limit result changes direction. Neither analysis estimates population uncertainty from repeated phases, settings or seconds.
