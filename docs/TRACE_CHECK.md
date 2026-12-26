@@ -2,7 +2,7 @@
 
 **The largest error exposed a blind spot in the metric.** After twelve consecutive empty reads, the phone pauses output and waits to rebuild its queue. While paused, it stops reporting empty reads. A smaller missing-sample count can therefore coexist with a long interruption.
 
-![Adaptive player comparison across three phone traces](trace_check.svg)
+![Adaptive player comparison across three phone traces](figures/trace_check.svg)
 
 ## Comparison before and after modeling pauses
 
@@ -29,7 +29,7 @@ Both real players paused during the same incident. The revised model reproduced 
 
 ## Reproduce
 
-Run `python -B trace_check.py` with Python 3.10+ and JDK 17+ on PATH. It regenerates the [figure](trace_check.svg), [per-trial summary](data/trace_check.csv) and [time-aligned windows](data/trace_windows.csv).
+Run `python -B analysis/trace_check.py` with Python 3.10+ and JDK 17+ on PATH. It regenerates the [figure](figures/trace_check.svg), [per-trial summary](../data/trace_check.csv) and [time-aligned windows](../data/trace_windows.csv).
 
 - Each of six Wi-Fi lanes and four stress trials uses the actual controller assignment. The historical benchmark requested three 192-frame bursts at 48 kHz, so the model uses a nominal 12 ms track. Active capacity was not logged per packet.
 - The first 200 packets are warmup. Each window contains 100 consecutive 10 ms packets, so wall-clock duration varies. We difference cumulative counters across window boundaries and calculate median smoothed fill within each window. Model values average four writer phases before scoring. The 372 windows include 252 Wi-Fi and 120 stress windows. They are correlated.

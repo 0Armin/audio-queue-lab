@@ -91,7 +91,7 @@ def figure(groups):
     for sec in (2,10,20,30,40,43):
         label(169+(sec-2)*18,504,sec)
     label(168,532,'Nominal second by packet index · the counter stops advancing while playback is paused')
-    (ROOT/'trace_check.svg').write_text('\n'.join(svg+['</g></svg>']),encoding='utf8')
+    (ROOT/'docs/figures/trace_check.svg').write_text('\n'.join(svg+['</g></svg>']),encoding='utf8')
 
 
 def main():

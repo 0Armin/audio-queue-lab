@@ -4,7 +4,7 @@ from math import isfinite, lcm
 from pathlib import Path
 from statistics import median
 
-DATA=Path(__file__).resolve().parent/'data'
+DATA=Path(__file__).resolve().parents[1]/'data'
 SIGNALS=['harmonic','noise','transient']
 
 

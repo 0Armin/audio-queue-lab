@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 from statistics import median
 
-SOURCE = Path(__file__).parent / 'data' / 'replay.csv'
+SOURCE = Path(__file__).resolve().parents[1] / 'data' / 'replay.csv'
 
 def late_us(packet, ready_us, budget_ms):
     """Missing prefix of a 10 ms packet at an ideal fixed playout deadline."""

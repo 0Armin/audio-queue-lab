@@ -41,7 +41,7 @@ def render(source, output):
     label(30,409,'Interval number within each trial · approximately one second per interval')
     label(30,434,'Overlapping lines indicate matching counters. These measurements exclude speaker delay.')
     parts.append('</g></svg>')
-    Path(__file__).with_name(output).write_text('\n'.join(parts), encoding='utf-8')
+    (Path(__file__).resolve().parents[1] / 'docs/figures' / output).write_text('\n'.join(parts), encoding='utf-8')
 
 if __name__ == '__main__':
     render(DATA/'chrome159-windows.json','trace.svg')

@@ -2,7 +2,7 @@
 
 **Yes, on this difficult schedule.** At equal bitrate, 10 ms packets reduced median queue estimates by about 7 ms at both fixed output sizes. They also produced more missing PCM and more discarded samples on both passes at each size. The earlier [live comparison](DURATION.md) had different active track sizes. This experiment shows that unequal track sizes alone cannot explain the difference. It does not determine why the original delivery gaps happened.
 
-![Queue, missing PCM and trimming in two passes](matched.svg)
+![Queue, missing PCM and trimming in two passes](figures/matched.svg)
 
 | Output | Packet | Rate | Mean of median fill | Missing PCM | Trimmed PCM | Pauses across both passes |
 |---|---|---|---:|---:|---:|---:|
@@ -19,7 +19,7 @@ The original model predicted 563 ms missing for the 8 ms track with 10 ms packet
 
 ## Follow-up on the same phone
 
-We tested one change with an 8 ms track, 10 ms packets and 128 kbps. When the ring crosses its maximum, the existing rule discards samples down to a lower target. The test rule removes only the excess above the maximum. All other thresholds were unchanged. Order was existing, experimental, experimental, existing. See [the four measured runs](data/matched/clip/summary.csv).
+We tested one change with an 8 ms track, 10 ms packets and 128 kbps. When the ring crosses its maximum, the existing rule discards samples down to a lower target. The test rule removes only the excess above the maximum. All other thresholds were unchanged. Order was existing, experimental, experimental, existing. See [the four measured runs](../data/matched/clip/summary.csv).
 
 | Rule | Missing PCM per 12 s | Trimmed per 12 s | Mean median fill | Pauses and hardware underruns |
 |---|---:|---:|---:|---:|
@@ -32,7 +32,7 @@ Our exploratory criterion required at least 25% less missing PCM, at most 4 ms a
 
 We reused the last 14 nominal seconds of the 10 ms receiver schedule from [the third paired trial](DURATION.md), chosen because it had the largest shortage difference. The S24 FE ran one player at a time. This removes live Wi-Fi delivery and contention between simultaneous players from the replay. The user reported game streaming on the Wi-Fi during this experiment. The probe had no network permission. Other device activity was not controlled.
 
-The source is the [saved socket timing](data/duration/duration-176000-1/receiver.csv) for lane 0, ticks 1000–2399. This segment has every index. Subtract the time at tick 1000 and round to the nearest millisecond. Each 20 ms packet becomes eligible at the second 10 ms boundary of its source pair. This matches the time the source samples become available and preserves their order. It does not duplicate the original 20 ms network lane. The schedule includes 38 gaps over 50 ms for 10 ms packets, with a maximum of 87 ms.
+The source is the [saved socket timing](../data/duration/duration-176000-1/receiver.csv) for lane 0, ticks 1000–2399. This segment has every index. Subtract the time at tick 1000 and round to the nearest millisecond. Each 20 ms packet becomes eligible at the second 10 ms boundary of its source pair. This matches the time the source samples become available and preserves their order. It does not duplicate the original 20 ms network lane. The schedule includes 38 gaps over 50 ms for 10 ms packets, with a maximum of 87 ms.
 
 The laptop pre-encoded the same generated stereo samples at 48 kHz, using the original noise seed and retaining the encoder history before the excerpt. The test app loaded those packets as local assets. Android scheduled each delivery on the player handler. Output samples were zeroed before each write and the app's own track volume was set to zero. The microphone was unused.
 
@@ -45,6 +45,6 @@ The laptop pre-encoded the same generated stereo samples at 48 kHz, using the or
 
 ## Reproduction
 
-Run `python -B matched_study.py` with Python 3.10+ and JDK 17+ on PATH. The script checks each scheduled release against the original receiver trace and validates route, capacity, timing order, performance mode, cumulative counters and write errors. It regenerates the [trial table](data/matched/summary.csv), [one-second windows](data/matched/windows.csv), [model comparison](data/matched/check.csv) and chart from the twelve numbered CSVs. The archive reproduces analysis of observed device data. It excludes the separate diagnostic APK and encoded samples.
+Run `python -B analysis/matched_study.py` with Python 3.10+ and JDK 17+ on PATH. The script checks each scheduled release against the original receiver trace and validates route, capacity, timing order, performance mode, cumulative counters and write errors. It regenerates the [trial table](../data/matched/summary.csv), [one-second windows](../data/matched/windows.csv), [model comparison](../data/matched/check.csv) and chart from the twelve numbered CSVs. The archive reproduces analysis of observed device data. It excludes the separate diagnostic APK and encoded samples.
 
 The model comparison uses observed handler entry and completion times, four writer phases and the [existing PCM model](MODEL.md). The default trim margin is 16 ms for 10 ms packets and 20 ms for 20 ms packets. For 10 ms input we also explore margins of 20, 24 and 30 ms before discarding buffered samples. These alternatives were selected after seeing the first replay pass. They are simulations on this trace only. The model omits pauses, real output scheduling and feedback from changed processing time.

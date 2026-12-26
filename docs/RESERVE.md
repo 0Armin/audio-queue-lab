@@ -14,9 +14,9 @@ The temporary reserve passed the exploratory decision rule below. During repeate
 
 Values are milliseconds. Missing and trimmed columns average two trial totals per condition. Fill averages two trial medians. Compare conditions within each row because phase lengths vary. The two reserve runs ended at 19.37 and 19.30 ms compared with steady-phase medians of 19.17 and 19.12 ms. These are queue estimates from a silent stress test. There is no measurement of acoustic delay.
 
-![One-second summaries of queue fill, missing PCM and trimming in all four trials](reserve.svg)
+![One-second summaries of queue fill, missing PCM and trimming in all four trials](figures/reserve.svg)
 
-Regenerate the figure with `python reserve_plot.py`. Check the Java controller using `javac -d out controller/BurstReserve.java controller/ReserveTest.java` followed by `java -ea -cp out dev.audioqueue.control.ReserveTest`. Tests exercise a timestamp wrap, prolonged normal arrivals, catch-up, decay, maximum reserve and discontinuity resets.
+Regenerate the figure with `python analysis/reserve_plot.py`. Check the Java controller using `javac -d out controller/BurstReserve.java controller/ReserveTest.java` followed by `java -ea -cp out dev.audioqueue.control.ReserveTest`. Tests exercise a timestamp wrap, prolonged normal arrivals, catch-up, decay, maximum reserve and discontinuity resets.
 
 ## Decision rule
 
@@ -28,7 +28,7 @@ A candidate for broader testing should at least halve both missing PCM time and 
 
 The control is the player **with** the consecutive-empty-read bug fixed. Both conditions adapt to recent jitter and drift. Only B also retains headroom following bursts. Both use the same low-latency AudioTrack, Java decoder, PCM ring and 4 ms writes. A low queue estimate is valuable only if the player also delivers audio continuously.
 
-[The controller](controller/BurstReserve.java) compares successive packet-ready times with RTP sample spacing. It accumulates excess delivery time, allows catch-up to reduce it, and leaks 1 ms/s to tolerate clock skew. When excess reaches 8 ms it remembers the peak for 1.5 s, then decays by 6 ms/s. It raises the existing reserve floor to at least the retained peak plus a write burst, capped at 44 ms. It raises the smoothed fill target ceiling by the same increment. The player can thus retain PCM after delayed packets arrive together. It cannot retroactively repair the first missed deadline.
+[The controller](../controller/BurstReserve.java) compares successive packet-ready times with RTP sample spacing. It accumulates excess delivery time, allows catch-up to reduce it, and leaks 1 ms/s to tolerate clock skew. When excess reaches 8 ms it remembers the peak for 1.5 s, then decays by 6 ms/s. It raises the existing reserve floor to at least the retained peak plus a write burst, capped at 44 ms. It raises the smoothed fill target ceiling by the same increment. The player can thus retain PCM after delayed packets arrive together. It cannot retroactively repair the first missed deadline.
 
 ## Design
 
@@ -45,7 +45,7 @@ A single debug APK ran A, B, B, A on one Samsung SM-S721B. Output was double-mut
 
 ## Metrics
 
-Use `python reserve.py` to validate the [raw records](data/reserve.csv) and regenerate phase summaries. Relative timestamps exclude device identifiers. The decoder and private test harness are outside the public analysis package.
+Use `python analysis/reserve.py` to validate the [raw records](../data/reserve.csv) and regenerate phase summaries. Relative timestamps exclude device identifiers. The decoder and private test harness are outside the public analysis package.
 
 - Missing PCM is an estimate of failed full reads times 4 ms plus partial-read padding frames divided by 48. A failed read triggering a pause is counted as a request even when no burst was written. It is not necessarily audible silence.
 - Trimmed PCM is the number of source frames intentionally removed by ring correction divided by 48. Do not add this to missing time. The same interruption can cause both. Flush losses and gradual drift correction are separate.

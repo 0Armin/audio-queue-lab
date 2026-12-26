@@ -14,7 +14,7 @@ The three existing [live runs](WIFI.md) sent 10 ms packets. For each of 4,200 co
 
 These are shares of missing **duration**, not packet loss rates. Missing counters were sampled after handling each packet. A counter increment can reflect earlier depletion. The socket timestamp includes network transport, OS buffering and receiver scheduling. The handler timestamp includes dispatch, processing and scheduling. The data cannot isolate a router or codec. No clocks were subtracted across devices.
 
-The cutoff matters. For the audible run the share associated with long receive intervals ranged from 86.9% at 15 ms to 30.4% at 25 ms. All classifications and both players appear in [gaps.csv](data/gaps.csv). Categories are long send and receive intervals together, long receive alone relative to send, long handler completion without a long receive interval, and neither receive nor completion long.
+The cutoff matters. For the audible run the share associated with long receive intervals ranged from 86.9% at 15 ms to 30.4% at 25 ms. All classifications and both players appear in [gaps.csv](../data/gaps.csv). Categories are long send and receive intervals together, long receive alone relative to send, long handler completion without a long receive interval, and neither receive nor completion long.
 
 ## Startup and recovery simulation
 
@@ -43,7 +43,7 @@ Moving ten 14 ms holds to the decoder alone left hardware gaps at zero under the
 
 ## Reproduction
 
-Run `python -B gap_study.py` and `python -B recovery_study.py` with Python 3.10+ and JDK 17+ on PATH. The [full results](data/recovery.csv) include trimmed PCM and both network schedules. The [writer model](WRITER.md) uses 20 ms packets and 4 ms playback bursts. Fill here is the arithmetic mean of smoothed packet observations. The prior writer study used run medians.
+Run `python -B analysis/gap_study.py` and `python -B analysis/recovery_study.py` with Python 3.10+ and JDK 17+ on PATH. The [full results](../data/recovery.csv) include trimmed PCM and both network schedules. The [writer model](WRITER.md) uses 20 ms packets and 4 ms playback bursts. Fill here is the arithmetic mean of smoothed packet observations. The prior writer study used run medians.
 
 - Exploration used seeds 1201–1212 and 5,184 runs. Validation used seeds 1701–1712 and 3,744 runs. Each group pairs 12 seeds and four hardware phases. Validation shares the same simulator and assumptions. Replays are dependent sensitivity checks.
 - Both steady and mixed network schedules use the same writer holds for each seed. Holds last 10 or 14 ms, one per selected 2.5 s slot with a uniform 0–1.8 s offset. Slots start at 4 s. Early, return and late use zero-based slots 0, 5 and 8. Frequent holds use all ten slots. Decoder-only holds suspend service across the same intervals.

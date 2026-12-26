@@ -27,21 +27,21 @@ Signal-to-noise ratio in dB after compensating for measured lag. Higher values i
 | 5 ms, 80 kbps | 21.78 | 5.49 | 0.81 |
 | 10 ms, 160 kbps | 27.62 | 10.75 | 6.24 |
 
-An exploratory [10 ms sweep](data/opus_sweep.csv) tested five rates in 16 kbps steps from 128 to 192. The first tested setting meeting the 20 ms baseline on every signal was 160 kbps, or 192 kbps including the assumed headers. The search reused the same three signals. This is a candidate for listening tests, not a general quality guarantee.
+An exploratory [10 ms sweep](../data/opus_sweep.csv) tested five rates in 16 kbps steps from 128 to 192. The first tested setting meeting the 20 ms baseline on every signal was 160 kbps, or 192 kbps including the assumed headers. The search reused the same three signals. This is a candidate for listening tests, not a general quality guarantee.
 
 ## Method and reproduction
 
-- The [C++ benchmark](opus_bench.cpp) used the locally available RFC 6716 reference source, floating point, MSVC x64 with optimization, restricted low delay, constant bitrate, complexity 10, stereo 48 kHz PCM16. The library version string returned “libopus unknown”. No vendor binaries are distributed. Results from other revisions or processors can differ.
-- The program generates three deterministic three-second signals in memory. It discards the first half-second, checks every decoded frame count and packet duration, and runs all six packet-size orders with alternating budget order. The [108 raw runs](data/opus.csv) contain 31,500 measured packets. The [summary](data/opus_summary.csv) reports medians over 18 runs per cell. Repetitions reuse the same inputs.
+- The [C++ benchmark](../probes/native/opus_bench.cpp) used the locally available RFC 6716 reference source, floating point, MSVC x64 with optimization, restricted low delay, constant bitrate, complexity 10, stereo 48 kHz PCM16. The library version string returned “libopus unknown”. No vendor binaries are distributed. Results from other revisions or processors can differ.
+- The program generates three deterministic three-second signals in memory. It discards the first half-second, checks every decoded frame count and packet duration, and runs all six packet-size orders with alternating budget order. The [108 raw runs](../data/opus.csv) contain 31,500 measured packets. The [summary](../data/opus_summary.csv) reports medians over 18 runs per cell. Repetitions reuse the same inputs.
 - A separate noise probe finds the peak correlation lag over 0–480 samples for each setting. All peaks were at 120 samples. Scores use both channels over matching input and output lengths, using 10 log10 of signal energy divided by squared error energy. A sweep point uses one run per signal. The reported lag measures sample alignment and excludes waiting to collect the input frame.
-- The [Windows query](engine_period.cpp) only requests render endpoint metadata. The [snapshot](data/engine_period.csv) reported 480 frames at 48 kHz for current, default, minimum and maximum periods. We did not record audio. The batching calculation rounds each packet end up to the next available chunk boundary and subtracts the packet midpoint. It assumes aligned streams and ignores polling and scheduling delays. With 5 ms delivery, 5 ms packets would instead average 2.5 ms of assembly wait.
+- The [Windows query](../probes/native/engine_period.cpp) only requests render endpoint metadata. The [snapshot](../data/engine_period.csv) reported 480 frames at 48 kHz for current, default, minimum and maximum periods. We did not record audio. The batching calculation rounds each packet end up to the next available chunk boundary and subtracts the packet midpoint. It assumes aligned streams and ignores polling and scheduling delays. With 5 ms delivery, 5 ms packets would instead average 2.5 ms of assembly wait.
 
-Run `python -B opus_study.py` with Python 3.10+ to verify saved results and regenerate the summary. For new measurements, build against libopus with the Opus header directory on the include path. Example on a system with pkg-config and a C++17 compiler
+Run `python -B analysis/opus_study.py` with Python 3.10+ to verify saved results and regenerate the summary. For new measurements, build against libopus with the Opus header directory on the include path. Example on a system with pkg-config and a C++17 compiler
 
 ```sh
-c++ -O2 -std=c++17 opus_bench.cpp $(pkg-config --cflags --libs opus) -o opus_bench
+c++ -O2 -std=c++17 probes/native/opus_bench.cpp $(pkg-config --cflags --libs opus) -o opus_bench
 ./opus_bench > opus-local.csv
 ./opus_bench sweep > sweep-local.csv
 ```
 
-On Windows use `cl /O2 /EHsc /std:c++17 engine_period.cpp ole32.lib` in a developer prompt and run `engine_period.exe`. To analyze a new run, use a copy of this folder and replace the corresponding CSVs under data. Save program output as plain ASCII or UTF-8. Keep compiler, library version, device and timer settings with the results.
+On Windows use `cl /O2 /EHsc /std:c++17 probes/native/engine_period.cpp ole32.lib` in a developer prompt and run `engine_period.exe`. To analyze a new run, use a copy of the repository and replace the corresponding CSVs under data. Save program output as plain ASCII or UTF-8. Keep compiler, library version, device and timer settings with the results.

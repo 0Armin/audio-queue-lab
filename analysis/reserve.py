@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 from statistics import median
 
-SOURCE = Path(__file__).parent / "data" / "reserve.csv"
+SOURCE = Path(__file__).resolve().parents[1] / "data" / "reserve.csv"
 PHASES = dict(steady=(200,700), periodic=(700,1700), irregular=(1700,2200),
               recovery=(2200,3200), final=(3000,3200))
 HOLDS = {1717:18,1790:32,1833:14,1918:39,2011:21,2060:26,2134:34}

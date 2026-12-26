@@ -7,7 +7,7 @@ import tempfile
 from statistics import median,mean
 from math import ceil
 
-DATA=Path(__file__).resolve().parent/'data'
+DATA=Path(__file__).resolve().parents[1]/'data'
 ORDER=(0,4,2,3,1,5,5,1,3,2,4,0)
 COUNTERS=('empty','padded','pauses','trimmed','underruns','wait_us')
 
@@ -138,7 +138,7 @@ def chart(root,rows):
                     svg.append(f'<circle cx="{x+178*v/limits[j]:.2f}" cy="{y+dy}" r="4.3" fill="{color}"/>')
                 label(x+190,y+5,round(mean(vals),1))
     label(26,453,'Columns have separate scales. Missing and discarded audio can overlap. Queue estimates exclude speaker latency.',14)
-    (root.parent.parent/'matched.svg').write_text('\n'.join(svg+['</g></svg>']),encoding='utf8')
+    (root.parent.parent/'docs/figures/matched.svg').write_text('\n'.join(svg+['</g></svg>']),encoding='utf8')
 
 
 def main():

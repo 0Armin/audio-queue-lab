@@ -5,7 +5,7 @@ import csv
 import math
 import sys
 
-DATA=Path(__file__).resolve().parent/'data'
+DATA=Path(__file__).resolve().parents[1]/'data'
 FIELDS='block mode packet_ms packets mean_ms p95_ms paired_gain_ms p05_gain_ms p95_gain_ms mean_serial_ms enc_us p95_interval_ms close_pairs'.split()
 
 

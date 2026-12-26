@@ -4,7 +4,7 @@ from statistics import median,mean
 from pathlib import Path
 from math import ceil
 
-ROOT=Path(__file__).parent/'data'/'duration'
+ROOT=Path(__file__).resolve().parents[1]/'data'/'duration'
 def read(path):
     with path.open(newline='') as f:
         return [{k:int(v) for k,v in r.items()} for r in csv.DictReader(f)]

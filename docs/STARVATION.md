@@ -29,7 +29,7 @@ The primary outcome is a pause triggered before twelve consecutive empty reads. 
 
 ## Data
 
-Run `python replay.py` to validate the [packet records](data/replay.csv) and summarize trials. The packet data and analysis are public-facing materials. The instrumented integration and encoded fixture stay outside the standalone research package. The measurements can be reanalyzed here, but the live experiment requires that separate engine.
+Run `python analysis/replay.py` to validate the [packet records](../data/replay.csv) and summarize trials. The packet data and analysis are public-facing materials. The instrumented integration and encoded fixture stay outside the standalone research package. The measurements can be reanalyzed here, but the live experiment requires that separate engine.
 
 - Times in microseconds are relative to the trial schedule, except decode duration. Scheduled and actual timestamps use different clock resolutions. Compare consecutive entries when calculating gaps.
 - Counters are sampled after packet handling. Subtract the last warm-up sample from the last trial sample. Render and ingress run concurrently. Events near a boundary may fall into a neighboring interval.

@@ -20,12 +20,12 @@ With no stalls the smaller start saved 3.84 ms of estimated fill. With 10 ms sta
 
 ## Reproduction and limits
 
-Run `python -B writer_study.py` with Python 3.10+ and JDK 17+ on PATH. The [120 summaries](data/writer.csv) cover 5,760 deterministic replays. The Java checks exercise isolated holds, the growth cap, output balance and equivalence to the original 8 ms model at zero stall.
+Run `python -B analysis/writer_study.py` with Python 3.10+ and JDK 17+ on PATH. The [120 summaries](../data/writer.csv) cover 5,760 deterministic replays. The Java checks exercise isolated holds, the growth cap, output balance and equivalence to the original 8 ms model at zero stall.
 
 - Each policy receives identical packet and writer schedules within a seed and phase. Seeds 941–952 use the earlier steady and mixed arrival generators. Four phases sample the hardware cycle. The two timing variants share their zero-stall cases. These repetitions are not independent device trials.
 - Ten writer holds start at 4 s plus multiples of 2.5 s, with either zero offset or a uniform offset in [0, 1.8 s). Each run uses one hold duration from 0, 6, 10, 14, 18 and 22 ms. The decoder remains runnable. The track drains first on ties. The writer immediately refills vacant slots on waking and prepares another pending burst. Fixed capacities are 8, 12 and 16 ms. Growing tracks add 4 ms once per hardware outage up to 16 ms.
 - Hardware gap counts empty output deadlines. Missing PCM estimates unavailable audio when preparing bursts, including bursts queued for later. Trimmed PCM is discarded during catch-up. The last CSV column counts seeds with a strictly smaller sum of hardware gap and PCM shortage than fixed 12 across all four phases. This exploratory tally gives both costs equal weight and excludes trimming. It cannot measure audibility.
-- The model assumes bursts, instantaneous refill and independent writer stalls. It does not simulate device-specific wakeups, shared CPU contention, startup underruns, partial writes or actual speaker delay. The [isolated phone control](data/speaker-control.csv) saw zero underruns in six 15-second windows. Blocking write durations include normal waiting for space and cannot calibrate the simulated holds.
+- The model assumes bursts, instantaneous refill and independent writer stalls. It does not simulate device-specific wakeups, shared CPU contention, startup underruns, partial writes or actual speaker delay. The [isolated phone control](../data/speaker-control.csv) saw zero underruns in six 15-second windows. Blocking write durations include normal waiting for space and cannot calibrate the simulated holds.
 
 ## Next device measurement
 

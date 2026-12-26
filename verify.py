@@ -7,16 +7,17 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 STUDIES = {
-    'queue_study': ['data/model.csv', 'model.svg'],
+    'queue_study': ['data/model.csv', 'docs/figures/model.svg'],
     'writer_study': ['data/writer.csv'],
     'recovery_study': ['data/recovery.csv'],
     'gap_study': ['data/gaps.csv'],
-    'trace_check': ['data/trace_windows.csv', 'data/trace_check.csv', 'trace_check.svg'],
+    'trace_check': ['data/trace_windows.csv', 'data/trace_check.csv', 'docs/figures/trace_check.svg'],
     'restart_study': ['data/restart.csv'],
     'opus_study': ['data/opus_summary.csv'],
     'capture_study': ['data/capture_summary.csv'],
     'duration_study': ['data/duration/'+name+'.csv' for name in ('summary','windows','events')],
-    'matched_study': ['data/matched/'+name+'.csv' for name in ('summary','windows','check','clip/summary')] + ['matched.svg'],
+    'matched_study': ['data/matched/'+name+'.csv' for name in ('summary','windows','check','clip/summary')] + ['docs/figures/matched.svg'],
+    'overview': ['docs/figures/replay.svg', 'docs/figures/windows.svg'],
 }
 
 
@@ -26,18 +27,17 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         work = Path(d)/'study'
         work.mkdir()
-        for folder in ('controller','data'):
-            shutil.copytree(ROOT/folder, work/folder)
-        for script in ROOT.glob('*.py'):
-            shutil.copy2(script,work)
+        for folder in ('controller','data','analysis'):
+            shutil.copytree(ROOT/folder, work/folder, ignore=shutil.ignore_patterns('__pycache__'))
+        (work/'docs/figures').mkdir(parents=True)
         for name, outputs in [('test_analysis',[]), *STUDIES.items()]:
             for output in outputs:
                 (work/output).unlink(missing_ok=True)
-            subprocess.run([sys.executable,'-B',name+'.py'],cwd=work,check=True)
+            subprocess.run([sys.executable,'-B','analysis/'+name+'.py'],cwd=work,check=True)
             for output in outputs:
                 if (work/output).read_text(encoding='utf8') != (ROOT/output).read_text(encoding='utf8'):
                     raise SystemExit('Reproduction mismatch in '+output)
-    print('Verified',sum(map(len,STUDIES.values())),'saved outputs from',len(STUDIES),'offline analyses.')
+    print('Verified',sum(map(len,STUDIES.values())),'saved outputs, including the README figures.')
 
 
 if __name__ == '__main__':

@@ -4,7 +4,7 @@ import math
 import csv
 from statistics import median
 
-DATA=Path(__file__).parent/'data'
+DATA=Path(__file__).resolve().parents[1]/'data'
 def records(path):
     with path.open(newline='') as f:
         return [{k:float(v) if v else None for k,v in row.items()} for row in csv.DictReader(f)]

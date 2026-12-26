@@ -18,25 +18,25 @@ All 4,400 sequence numbers reached both decoders. This run exposed substantial s
 | P95 estimated fill | 27.11 ms | 50.62 ms |
 | AudioTrack underruns | 0 | 0 |
 
-Missing time counts failed 4 ms reads and padded sample tails. Trim counts frames deleted by the ring controller. The two can overlap and should never be summed. The smoothed fill estimate is sampled after packets. Its distribution is distinct from acoustic latency. Data files [send.csv](data/send.csv) and [wifi.csv](data/wifi.csv) contain relative timings and counters only.
+Missing time counts failed 4 ms reads and padded sample tails. Trim counts frames deleted by the ring controller. The two can overlap and should never be summed. The smoothed fill estimate is sampled after packets. Its distribution is distinct from acoustic latency. Data files [send.csv](../data/send.csv) and [wifi.csv](../data/wifi.csv) contain relative timings and counters only.
 
 The initial acoustic measurement was rejected because timestamps were nonmonotone at capture block boundaries. The test did not preserve microphone samples. No acoustic estimate is available from that attempt.
 
 ## Sender pacing and repeat measurements
 
-The subsequent sender requested a 1 ms Windows timer period for the send loop and restored it afterward. The first repeat was silent and the next was audible. Each retained 4,400 of 4,400 packet indices with both decoders. Use `python wifi.py` from the study directory for detailed summaries. For each run, subtract the cumulative counts at packet 199 from those at packet 4399. Queue summaries include packet 199 as the baseline. Event times are in milliseconds. Each pair below lists control first and reserve second.
+The subsequent sender requested a 1 ms Windows timer period for the send loop and restored it afterward. The first repeat was silent and the next was audible. Each retained 4,400 of 4,400 packet indices with both decoders. Use `python analysis/wifi.py` from the study directory for detailed summaries. For each run, subtract the cumulative counts at packet 199 from those at packet 4399. Queue summaries include packet 199 as the baseline. Event times are in milliseconds. Each pair below lists control first and reserve second.
 
 | Run | Median send interval | Receive gaps over 20 ms | Missing PCM | Trimmed PCM | Median fill |
 |---|---:|---:|---:|---:|---:|
 | Initial | 15.14 | 101 | 835.48 / 129.08 | 774.54 / 99.85 | 25.15 / 32.52 |
-| [Paced, silent](data/paced/) | 10.00 | 53 | 813.75 / 165.29 | 823.50 / 190.31 | 22.78 / 35.91 |
-| [Paced, audible](data/acoustic/) | 10.00 | 18 | 297.08 / 93.94 | 212.81 / 36.96 | 22.43 / 27.57 |
+| [Paced, silent](../data/paced/) | 10.00 | 53 | 813.75 / 165.29 | 823.50 / 190.31 | 22.78 / 35.91 |
+| [Paced, audible](../data/acoustic/) | 10.00 | 18 | 297.08 / 93.94 | 212.81 / 36.96 | 22.43 / 27.57 |
 
 The reserve reduced estimated missing PCM time by 84.6%, 79.7% and 68.4%, respectively. All reported zero hardware underruns. Both players paused once during the silent paced run, where the longest receive gap was 76.6 ms. The two paced runs differed substantially even with the same sender settings. Sender timing is only one possible contributor. These were sequential, uncontrolled network observations.
 
 ## Send-to-microphone measurement
 
-A pre-encoded 30 ms Hann-windowed sweep from 1.2 to 4.8 kHz began at each whole second of source audio. The phone played the selected track beside the Windows laptop. For each marker the sender sampled the performance counter just before sending its first packet. The detection timestamp came from the same laptop's WASAPI capture clock via the microphone. The second capture lasted 46.49 seconds. No microphone audio was retained. The [marker CSV](data/acoustic/markers.csv) contains timing offsets and match scores only.
+A pre-encoded 30 ms Hann-windowed sweep from 1.2 to 4.8 kHz began at each whole second of source audio. The phone played the selected track beside the Windows laptop. For each marker the sender sampled the performance counter just before sending its first packet. The detection timestamp came from the same laptop's WASAPI capture clock via the microphone. The second capture lasted 46.49 seconds. No microphone audio was retained. The [marker CSV](../data/acoustic/markers.csv) contains timing offsets and match scores only.
 
 The detector searched for the absolute peak of normalized cross-correlation with the source sweep inside a 350 ms window. A separate window beginning 500 ms after send provided a negative control. For capture blocks with overlapping timestamps, the running maximum located the search window. The actual lag used the original timestamp of the matched sample. Reject matches with over 2 ms of timestamp deviation across the sweep or an incomplete window. This detector recovered an injected 75 ms lag in 44 synthetic windows with an artificial block overlap. That test checks software indexing and cannot calibrate microphone latency.
 
