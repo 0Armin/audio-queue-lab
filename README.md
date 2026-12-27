@@ -3,70 +3,65 @@
 [![Reproduce results](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml)
 [Study guide](docs/README.md) · [Data](data/) · [Reproduce](#run-the-analysis) · [Cite](CITATION.cff)
 
-> We cut average [Windows capture and encoding delay](docs/CAPTURE.md) by **39% (18.36 to 11.26 ms)**, and in a separate [one-minute Android test](docs/CONTINUITY.md), Steady recorded **152 ms of missing audio** and **zero hardware underruns**.
+> We cut [Windows capture and encoding delay](docs/CAPTURE.md) by **39%** on average, from 18.36 to 11.26 ms. In a separate [one-minute phone test](docs/CONTINUITY.md), our listener heard almost no stuttering.
+
+When you stream audio from a PC to a phone, the phone keeps a little sound ready to play in case the next packet arrives late. That buffer buys smoother playback at the cost of extra delay. How much is worth keeping?
 
 ## What worked on the phone
 
-On a Galaxy S24 FE, our listener heard almost no stuttering on **Steady** and found the delay comfortable. The surprise was how little the total amount of missing audio changed. The shortages were concentrated in fewer parts of the minute.
+On a Galaxy S24 FE, our **Steady** setting kept about **6 ms more audio** ready to play than Auto. The listener found the delay comfortable. What surprised us was how little the total amount of missing audio changed.
 
-![Shortfalls over three one-minute runs. Steady had six affected intervals, Auto had 15 and Adaptive had 17.](docs/figures/continuity.svg)
+![Missing audio in three one-minute tests. Steady ran short in 6 intervals, Auto in 15 and Adaptive in 17.](docs/figures/continuity.svg)
 
-Compared with Auto, Steady kept **6 ms more audio buffered** at the median. Shortfalls appeared in **6 of 48 polling intervals**, down from 15. Total missing audio went from 165 to 152 ms, with 94 ms concentrated in a single interval. Each interval spans 1.25 seconds and can contain several gaps.
+We divided each minute into 48 equal intervals. With Auto, the player ran short in **15 intervals**. With Steady, it ran short in **6**. The total fell from 165 to 152 ms, and most of Steady's missing audio came from one interval. The chart shows when the player ran short. It can't tell us how many hiccups someone heard.
 
-Steady raises the queue limit in 4 ms steps from 32 to 40 ms after shortages, then lowers the limit as playback settles. Auto uses the same rule between 24 and 32 ms. When we simulated both policies on identical arrivals, **Steady had less missing audio on all three traces**. The extra room costs delay.
+Those were separate runs with one listener. To give both settings the same network conditions, we also replayed the recorded packet timings in a simulation. **Steady reduced the amount of missing audio on all three recordings.** [Phone tests and simulation](docs/CONTINUITY.md)
 
-The live runs used one listener, two app builds and a fixed test order. Queue measurements exclude the final path to the speaker. [Live results and replay method](docs/CONTINUITY.md) · [Timing data](data/continuity/)
+## Where we found room to improve
 
-## What we learned along the way
-
-| Experiment | Result |
+| What we tried | What happened |
 |---|---|
-| [Windows capture](docs/CAPTURE.md) | Switching from polling with 20 ms packets to 10 ms packets with event-driven capture cut mean packet age from **18.36 to 11.26 ms**. At 5 ms, packets still arrived in pairs. |
-| [Chrome loopback](docs/EXPERIMENTS.md#browser-experiment) | Chrome accepted a zero buffer target. The observed median stayed at **30 ms in all eight trials**, including four controls. |
-| [Live Wi-Fi](docs/DURATION.md) | The 10 ms stream held less audio than the 20 ms stream in **74 of 88 one-second windows**. In trial three, with different bitrates, the shorter stream ran short by 795 ms versus 257 ms. |
-| [Phone speaker](docs/EXPERIMENTS.md#speaker-control) | With a continuous local tone, the phone sustained an **8 ms output buffer** in two 15-second trials without an underrun. |
-| [Trimming excess audio](docs/MATCHED.md#follow-up-on-the-same-phone) | Discarding only the excess cut missing audio by **56.5%** on one replay. We ruled it out because the extra 7.27 ms of buffering exceeded our 4 ms budget. |
+| [Preparing audio on Windows](docs/CAPTURE.md) | We switched from 20 to 10 ms chunks and let Windows tell us when each chunk was ready. Going to 5 ms barely helped because the chunks arrived in pairs. |
+| [Asking Chrome to skip buffering](docs/EXPERIMENTS.md#browser-experiment) | Chrome accepted the request. The median buffer stayed at **30 ms** in all eight tests, with or without the request. |
+| [Streaming over Wi-Fi](docs/DURATION.md) | The phone buffered less audio with 10 ms packets in **74 of 88 seconds** we compared. In one run, the 10 ms stream had three times as much missing audio. |
+| [Testing the speaker alone](docs/EXPERIMENTS.md#speaker-control) | With a steady supply of audio, an **8 ms buffer** was enough to play a local tone without interruption in two short tests. |
+| [Keeping more audio after a delay](docs/MATCHED.md#follow-up-on-the-same-phone) | One change cut missing audio by **56.5%** in a replay, but added 7.27 ms of buffering. That exceeded our 4 ms budget. |
 
-**Our diagnostics could interrupt playback.** We matched 3,358 packets across the sender and phone. We found 31 gaps longer than 25 ms at the native player that were absent at the preceding stage. Of those, 22 began within 20 ms of a diagnostic poll. We found the audio thread preparing reports while holding a lock shared with playback. We moved that work to a separate thread. Fewer gaps coincided with polls in later runs, though traffic and the host build also changed. [How we traced the gaps](docs/CONTINUITY.md#the-act-of-measuring-changed-the-workload)
+We also caught [our own measurement code](docs/CONTINUITY.md#the-act-of-measuring-changed-the-workload) preparing reports in a way that could block playback. We moved that work off the audio thread. Fewer gaps lined up with reports afterward, though the network traffic and PC software also changed.
 
-## Why Android reported zero underruns
+## Why Android missed the gaps
 
-Two muted phone replays averaged **557 ms of missing audio over 12 seconds**. Both used 10 ms packets, an 8 ms output buffer and 128 kbps audio. The player kept Android's output buffer fed by padding incomplete writes. Counting the missing samples revealed shortfalls that the hardware counter missed.
+When the player ran out of audio, it filled the gaps with silence. Android still received a full block of sound on time, so its counter showed **zero hardware underruns** even when some of the original audio was missing.
 
-We chose the Wi-Fi recording with the largest difference in missing audio between the two streams. We used the last 14 seconds of its 10 ms stream to schedule both packet sizes. For each 20 ms packet, we waited for the second half of its audio to arrive. We replayed each setting twice and excluded the first two seconds as warm-up.
+We replayed the stretch of Wi-Fi traffic where the two settings differed most. Over 12 seconds, the player came up short by **557 ms** on average with 10 ms packets and **235 ms** with 20 ms packets. Each total can include many small gaps.
 
-![The 10 ms configuration kept 7.4 ms less audio queued and ran short by 556.8 ms, compared with 234.6 ms for 20 ms packets.](docs/figures/replay.svg)
+![The 10 ms setting buffered 7.4 ms less audio but had 2.4 times as much missing audio.](docs/figures/replay.svg)
 
-The two 20 ms runs used the same buffer and bitrate. All four runs finished without a pause or hardware underrun. The 10 ms configuration kept about 7 ms less audio queued but ran short by **2.4 times as much** as the 20 ms configuration. The chart averages two run medians for queue fill and two run totals for missing samples. A shortfall of 557 ms could span many small gaps.
+All four runs in this comparison recorded zero hardware underruns. Other settings did trigger the counter. [All 12 runs](data/matched/summary.csv) · [Replay method](docs/MATCHED.md)
 
-The six runs with a 16 ms output buffer recorded **four pauses and three hardware underruns**. The [full twelve-run table](data/matched/summary.csv) includes both buffer sizes and a second bitrate. [Replay procedure](docs/MATCHED.md)
+## Are smaller packets better?
 
-## Does packet duration explain the difference?
+Changing packet size also changed how the phone managed its buffer. We tried a simpler simulation using four Wi-Fi recordings and six buffer limits per recording.
 
-The phone changed its trimming and smoothing behavior with packet duration. To isolate one part of that comparison, we simulated a simpler player on four recorded arrival schedules. Each row below reuses one recording at six queue limits.
+![Smaller packets had less missing audio in 22 comparisons at equal limits and 17 at similar average buffer levels.](docs/figures/occupancy.svg)
 
-![At equal limits, 10 ms batches had less missing audio in 22 comparisons and tied in two. At matched average fill, 17 favored 10 ms, two favored 20 ms and five lacked overlap.](docs/figures/occupancy.svg)
+With the same limit, the player lost fewer samples with smaller packets in **22 of 24 comparisons**. The catch was that they kept more audio waiting in all 24. When we compared similar amounts of buffered audio, smaller packets came out ahead 17 times, larger packets twice, and five comparisons had no close match.
 
-At equal limits, 10 ms batches had fewer missing samples in 22 of 24 comparisons and tied in two. They also kept **more audio queued in all 24**. When we matched average fill by interpolation, 17 comparisons favored 10 ms and two favored 20 ms. Five had no match within the measured range. These comparisons share four recordings, so they cannot establish which packet duration will work best on another network.
+[Simulation](docs/FIXED_BUDGET.md) · [Matching method](docs/BASELINE.md) · [All 24 comparisons](data/paired_audit.csv)
 
-[Fixed-limit simulation](docs/FIXED_BUDGET.md) · [Matching method](docs/BASELINE.md) · [All 24 comparisons](data/paired_audit.csv)
-
-## Other queue policies
-
-- **Recorded Wi-Fi traffic.** A [relative-delay policy](docs/BASELINE.md) substantially reduced missing audio on one of four recordings. The other three showed small differences in both directions.
-- **Synthetic stalls.** In a separate [BurstReserve stress test](docs/RESERVE.md), missing audio fell from 527 to 37 ms over ten seconds. The estimated queue grew by about 22 ms. We have yet to compare this controller with fixed limits at equal average fill.
+We also tested a temporary buffer increase during [simulated stalls](docs/RESERVE.md). Missing audio fell from **527 to 37 ms** over ten seconds, at the cost of about 22 ms more buffering. We still need to test whether a fixed buffer of the same average size would do as well.
 
 ## Run the analysis
 
-With Python 3.10+ and JDK 17+ on your path, run this from the repository root.
+From the repository folder, run this with Python 3.10+ and JDK 17+ installed.
 
 ```sh
 python -B verify.py
 ```
 
-The verifier runs offline in a temporary directory, tests the controllers and compares regenerated tables and figures with the committed files. No phone or third-party Python packages are needed.
+This tests the queue algorithms and rebuilds the tables and charts from saved data. It runs offline without a phone or extra Python packages.
 
-**Hardware replication is separate.** The streaming player and diagnostic APK used in the phone trials are unpublished. The [public probes](probes/) cover individual stages. The [study guide](docs/README.md#reproducing-the-work) explains what you can repeat with each one.
+The streaming app used in the phone tests is unpublished. The [study guide](docs/README.md#reproducing-the-work) explains which experiments you can repeat with the [public tools](probes/).
 
 ## Credit and reuse
 
