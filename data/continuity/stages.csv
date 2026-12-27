@@ -1,0 +1,5 @@
+run,packets,capture_gaps,send_gaps,worker_gaps,ingress_gaps,ingress_send_le15,ingress_worker_le25,near_poll
+paired,3358,0,3,40,66,64,31,22
+auto,2876,,,11,20,,10,2
+adaptive,2875,,,9,21,,12,1
+steady,2876,,,9,14,,6,0

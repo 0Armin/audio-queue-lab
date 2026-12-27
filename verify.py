@@ -7,6 +7,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 STUDIES = {
+    'continuity': ['data/continuity/'+name+'.csv' for name in ('summary','replay','stages')] + ['docs/figures/continuity.svg'],
     'queue_study': ['data/model.csv', 'docs/figures/model.svg'],
     'writer_study': ['data/writer.csv'],
     'recovery_study': ['data/recovery.csv'],
@@ -41,7 +42,7 @@ def main():
         subprocess.run(['javac', '-d', classes, *sources], cwd=work, check=True)
         subprocess.run(['java', '-ea', '-cp', classes, 'dev.audioqueue.control.ReserveTest'],
                        cwd=work, check=True)
-        checks = ('test_analysis', 'test_fixed_budget', 'test_baseline', 'analyze', 'replay', 'reserve', 'wifi')
+        checks = ('test_continuity', 'test_analysis', 'test_fixed_budget', 'test_baseline', 'analyze', 'replay', 'reserve', 'wifi')
         for name, outputs in [*((script, []) for script in checks), *STUDIES.items()]:
             for output in outputs:
                 (work/output).unlink(missing_ok=True)

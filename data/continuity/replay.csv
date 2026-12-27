@@ -1,0 +1,9 @@
+trace,floor_ms,ceiling_ms,mean_missing_ms,mean_discard_ms
+paired,24,32,1318.62,1307.88
+paired,32,40,912.06,904.06
+auto,24,32,72.12,73.25
+auto,32,40,35.25,41.38
+adaptive,24,32,63.06,62.19
+adaptive,32,40,32.25,37.5
+steady,24,32,48.75,53.81
+steady,32,40,16.5,33.25

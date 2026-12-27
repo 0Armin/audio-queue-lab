@@ -4,6 +4,8 @@
 
 The first release remains a record of what the phone did under two configurations. Its controller changes the trim threshold, refill target and smoothing interval with packet duration. We need separate tests for those effects. All four existing Wi-Fi recordings count as development data, including every slice and replay of them.
 
+The [continuity pilot](CONTINUITY.md) adds development data from one receiver. Its live runs, polling analysis and simulated phases are excluded from the independent session target below.
+
 ## 1. Audit and fixed-budget control
 
 - Check the original claims against the controller and label the timing boundaries. Preserve the published data and original model.

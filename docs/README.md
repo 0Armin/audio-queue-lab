@@ -4,6 +4,8 @@
 
 We started with a practical question. If a remote player feels late, where can we save time without interrupting playback? We measured the sender, the receiver and the output device separately. Each experiment below answers a different part of that question.
 
+[Live continuity study](CONTINUITY.md) compares three queue settings, replays the same arrival schedules and checks how diagnostic polling affected the measurements.
+
 ## What the numbers mean
 
 | Measurement | Where it starts and ends | What it leaves out |
