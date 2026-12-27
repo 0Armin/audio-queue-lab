@@ -7,7 +7,13 @@
 
 When you stream audio from a PC to a phone, the phone keeps a little sound ready to play in case the next packet arrives late. A larger buffer can cover longer gaps between packets, but it also adds delay. How much is worth keeping?
 
-## What worked on the phone
+## Native audio on Android
+
+We built a native Android player so we could control how much audio the phone keeps ready. In our [first phone tests](docs/EXPERIMENTS.md#android-pilot) with 20 ms packets, audio spent a median of **109.80 ms** in the browser's buffer for incoming packets. The native player reported **32.21 ms** of decoded audio waiting to play. These counters cover different stages, so the difference doesn't tell us how much sooner sound reached the speaker.
+
+We later built two [adaptive settings](docs/CONTINUITY.md#what-happens-on-identical-arrivals). **Auto** adjusts the queue limit between **24 and 32 ms**. **Steady** allows **32 to 40 ms**. Both raise the limit when audio runs short and lower it as playback stabilizes.
+
+## How the two settings compared
 
 On a Galaxy S24 FE, Steady kept **6 ms more audio** ready to play than Auto at the median (40 ms versus 34 ms). The player recorded **152 ms of missing audio** with Steady and **165 ms** with Auto.
 
