@@ -3,7 +3,7 @@
 [![Reproduce results](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml)
 [Study guide](docs/README.md) · [Data](data/) · [Reproduce](#run-the-analysis) · [Cite](CITATION.cff)
 
-We built a Windows-to-Android audio test setup to answer a practical question. **How much delay can we remove before playback starts breaking up?** We measured the sender, traced packets into the phone and replayed the same Wi-Fi traffic through different queue policies.
+> We cut average [Windows capture and encoding delay](docs/CAPTURE.md) by **39% (18.36 to 11.26 ms)**, and in a separate [one-minute Android test](docs/CONTINUITY.md), Steady recorded **152 ms of missing audio** and **zero hardware underruns**.
 
 ## What worked on the phone
 
