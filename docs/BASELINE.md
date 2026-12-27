@@ -2,7 +2,7 @@
 
 ## One recording drives the apparent benefit
 
-On the third Wi-Fi recording, a policy that adjusted the ring limit in response to recent arrival delays had substantially fewer missing samples than fixed limits at comparable average occupancy. On the other three recordings the differences were small and changed sign. This is an offline development result. The phone's Auto mode uses a different controller.
+On the third Wi-Fi recording, a policy that adjusted the ring limit in response to recent arrival delays had substantially fewer missing samples than fixed limits at comparable average occupancy. On the other three recordings the differences were small and changed sign. This is an offline development result. The [policy table](../data/policies.csv) compares fixed limits with the Python `DelayCap` estimator. Neither the [Java BurstReserve controller](../controller/BurstReserve.java) nor the phone's Auto and Steady modes appear in that table. The fixed grid ends at 64 ms and the adaptive target can reach 100 ms. We score only the shared range of measured average fill. A direct comparison with BurstReserve at matched fill remains open.
 
 | Recorded run | 10 ms batches | Shared range width | 20 ms batches | Shared range width |
 |---|---:|---:|---:|---:|
@@ -18,6 +18,8 @@ For example, in 176000-1 at 10 ms, a fixed 48 ms limit averaged 37.04 ms in the 
 [All settings](../data/policies.csv) · [Overlap scores](../data/overlap.csv) · [Protocol commit](https://github.com/0Armin/audio-queue-lab/blob/1673e6b/docs/BASELINE.md)
 
 ## Checking the original paired comparison
+
+![Outcomes for each recording and limit, before and after matching mean queue fill](figures/occupancy.svg)
 
 At equal limits the original 10 ms arm had fewer missing samples in 22 cells and tied in two. At matched occupancy the interpolated result favors 10 ms in 17 cells and 20 ms in two. Five fall outside the reference range. Both reversals were at the 48 ms setting. Relative to the interpolated 20 ms curve the 10 ms arm had 13.33 ms more missing in 128000-0 and 2.12 ms more in 176000-1. All four 64 ms cells and the 48 ms cell in 176000-0 lack overlap. Blank cells in the [audit](../data/paired_audit.csv) mean no estimate.
 

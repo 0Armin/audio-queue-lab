@@ -1,4 +1,4 @@
-"""Draw the README charts directly from the two published summary tables."""
+"""Draw the replay, occupancy and live comparison figures from saved tables."""
 import csv
 from itertools import groupby
 from pathlib import Path
@@ -33,7 +33,7 @@ def save(name, title, height, elements):
 def replay():
     trials = [r for r in rows('matched/summary.csv')
               if r['track_ms'] == '8' and r['kbps'] == '128']
-    chart = [label(30, 40, 'Same interruptions, different packet sizes', 26, INK, 700),
+    chart = [label(30, 40, 'One arrival schedule, two player configurations', 26, INK, 700),
              label(30, 69, 'Galaxy S24 FE   /   128 kbps   /   8 ms output track   /   two passes per setting', 17, MUTED)]
     for x, key, heading, scale in [(30, 'median_fill_ms', 'Median queue', 60),
                                    (480, 'missing_ms', 'Missing samples per 12 s', 600)]:
@@ -50,6 +50,43 @@ def replay():
         chart.extend([label(x+70, 242, '0', 15, MUTED),
                       label(x+316, 242, f'{scale} ms', 15, MUTED, 400, 'end')])
     save('replay.svg', 'Queue depth and missing PCM for 20 ms and 10 ms packets', 264, chart)
+
+
+def occupancy():
+    records = rows('paired_audit.csv')
+    limits = sorted({int(r['limit_ms']) for r in records})
+    runs = list(dict.fromkeys(r['run'] for r in records))
+    indexed = {(r['run'], int(r['limit_ms'])): r for r in records}
+    if len(runs) != 4 or len(limits) != 6 or len(indexed) != len(records) or len(records) != 24:
+        raise ValueError('Expected four recordings and six unique limits per recording')
+
+    chart = [label(30, 40, 'Which batch size left fewer samples missing?', 26, INK, 700),
+             label(30, 71, 'The number in each cell is the batch size (ms) with the smaller shortfall.', 18, MUTED),
+             label(30, 155, 'Recording', 16, MUTED, 700)]
+    for x, key, heading in [(160, 'same_limit_ms', 'Same queue limit'),
+                            (544, 'matched_ms', 'Same average fill')]:
+        chart.append(label(x, 117, heading, 21, INK, 700))
+        for col, limit in enumerate(limits):
+            chart.append(label(x+col*58+26, 155, limit, 17, MUTED, 400, 'middle'))
+        for i, run in enumerate(runs):
+            y = 170+i*43
+            if x == 160:
+                chart.append(label(30, y+24, run, 17, INK))
+            for col, limit in enumerate(limits):
+                value = indexed[run, limit][key]
+                if value == '':
+                    text, color, ink = 'N/A', '#e3e9ec', MUTED
+                elif float(value) == 0:
+                    text, color, ink = 'Tie', '#c5d5df', INK
+                elif float(value) < 0:
+                    text, color, ink = '10', TEAL, 'white'
+                else:
+                    text, color, ink = '20', ORANGE, 'white'
+                left = x + col*58
+                chart.extend([box(left, y, 52, 36, color),
+                              label(left+26, y+24, text, 17, ink, 700, 'middle')])
+    chart.append(label(30, 374, 'Columns show the limit (ms) for 10 ms batches. N/A means no matching fill on the 20 ms curve.', 17, MUTED))
+    save('occupancy.svg', 'Missing samples at equal limits and matched average fill', 398, chart)
 
 
 def windows():
@@ -76,4 +113,5 @@ def windows():
 
 if __name__ == '__main__':
     replay()
+    occupancy()
     windows()

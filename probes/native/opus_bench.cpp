@@ -106,6 +106,7 @@ static void run(int round,int kind,int budget,int n,int delay,const vector<Sampl
         double a=x[i],diff=a-y[i+2*delay];
         power+=a*a;err+=diff*diff;
     }
+    // Lag-aligned waveform SNR penalizes phase differences even when they are inaudible.
     check(power>0 && err>0);
     auto stats=[](vector<double>& times){
         sort(times.begin(),times.end());

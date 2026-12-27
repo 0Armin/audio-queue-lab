@@ -4,7 +4,20 @@
 
 We started with a practical question. If a remote player feels late, where can we save time without interrupting playback? We measured the sender, the receiver and the output device separately. Each experiment below answers a different part of that question.
 
-[Live continuity study](CONTINUITY.md) compares three queue settings, replays the same arrival schedules and checks how diagnostic polling affected the measurements.
+## Study guide
+
+| Question | Core studies |
+|---|---|
+| Why can the player run short while Android keeps playing? | [Matched phone replay](MATCHED.md) · [Starvation and restarts](STARVATION.md) |
+| What changes if we hold the queue limit or average fill constant? | [Fixed limits](FIXED_BUDGET.md) · [Matched occupancy](BASELINE.md) |
+| Where does a temporary reserve help? | [Controlled stalls](RESERVE.md) · [Live Wi-Fi](WIFI.md) |
+| What did the phone pilots show? | [Packet duration](DURATION.md) · [Listening and instrumentation](CONTINUITY.md) |
+
+### Appendix and supporting probes
+
+- **Measurement methods** — [Experiment notes](EXPERIMENTS.md), [WebRTC counters](METHODS.md), [Windows capture](CAPTURE.md), [Opus benchmark](OPUS.md)
+- **Player models** — [Queue model](MODEL.md), [writer scheduling](WRITER.md), [capacity recovery](RECOVERY.md), [restart rules](RESTART.md), [trace checks](TRACE_CHECK.md)
+- **Next experiments** — [Research plan and validation criteria](PLAN.md)
 
 ## What the numbers mean
 
@@ -82,7 +95,7 @@ The following analyses use models or recorded traces. They help choose the next 
 
 ## 6. What remains unknown?
 
-The [acoustic test](WIFI.md) included the laptop microphone and its processing delay. It also started after source capture and encoding. We have no calibrated estimate of end-to-end speaker delay. The phone, Windows machine and LAN each represent one setup. Repeating the replay checks consistency on one schedule, while the frequency of such stalls in ordinary use remains unknown.
+The [acoustic test](WIFI.md) included the laptop microphone and its processing delay. The [acoustic data](../data/acoustic/) contains marker scores and timing tables. We did not publish recordings. It also started after source capture and encoding. We have no calibrated estimate of end-to-end speaker delay. The phone, Windows machine and LAN each represent one setup. Repeating the replay checks consistency on one schedule, while the frequency of such stalls in ordinary use remains unknown.
 
 A useful replication would freeze the player settings before collecting new traces, vary the phone and network independently, and record pause time alongside queue depth and sample shortfall. For an audible comparison we'd also need a calibrated capture path.
 
@@ -97,7 +110,10 @@ Run these commands from the **repository root** with Python 3.10+ and JDK 17+. I
 | `python -B analysis/capture_study.py` | Rebuild Windows capture summaries |
 | `python -B analysis/duration_study.py` | Rebuild the live window comparisons |
 | `python -B analysis/matched_study.py` | Check the replay timing and regenerate the matched results |
-| `python -B analysis/overview.py` | Draw the two front-page figures from the summary tables |
+| `python -B analysis/fixed_budget.py` | Compare equal queue limits across four recordings |
+| `python -B analysis/baseline.py` | Rebuild the occupancy comparison and policy tables |
+| `python -B analysis/continuity.py` | Rebuild the live pilot, timing checks and bounded queue replays |
+| `python -B analysis/overview.py` | Draw the replay, occupancy and live window figures from the summary tables |
 
 The [analysis scripts](../analysis/) use the Python standard library. The [controller directory](../controller/) contains the Java simulation and checks. The [data directory](../data/) includes inputs and generated summaries. [Figures](figures/) are SVG files.
 

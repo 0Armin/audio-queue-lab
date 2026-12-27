@@ -1,76 +1,49 @@
 # Audio Queue Lab
 
 [![Reproduce results](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml)
-[Research plan](docs/PLAN.md) | [Full study](docs/README.md) · [Measurements](data/) · [Run the analysis](#run-the-analysis) · [Cite](CITATION.cff)
+[Study guide](docs/README.md) · [Data](data/) · [Reproduce](#run-the-analysis) · [Cite](CITATION.cff)
 
-We study the trade-off between delay and interruptions in streamed audio. In our latest phone test, the listener heard almost no stuttering and found the delay comfortable. The Galaxy S24 FE still ran short by **152 ms in one minute**.
+**The player ran short of audio. Android reported zero hardware underruns.**
 
-## A quieter minute with one rough patch
+On a Galaxy S24 FE, two muted replays averaged **557 ms of missing audio over 12 seconds**. Both used 10 ms packets, an 8 ms output buffer and 128 kbps audio. The player kept Android's output buffer fed by padding incomplete writes. Counting the missing samples revealed shortfalls that the hardware counter missed.
 
-![Shortfalls in three live runs. Steady had six affected polling intervals, Auto had 15 and Adaptive had 17.](docs/figures/continuity.svg)
+## One schedule, two packet sizes
 
-Moving from Auto to Steady raised the median amount of buffered audio from 34 to 40 ms. The total shortfall changed only slightly, from 165 to 152 ms. What changed most was the spread. **Steady ran short in 6 of 48 intervals**, compared with 15 for Auto. One interval accounted for 94 ms of Steady's total.
+We chose the Wi-Fi recording with the largest difference in missing audio between the two streams. We used the last 14 seconds of its 10 ms stream to schedule both packet sizes. For each 20 ms packet, we waited for the second half of its audio to arrive. We replayed each setting twice and excluded the first two seconds as warm-up.
 
-These were separate live runs with one listener. Replaying the same arrivals through both queue policies also favored Steady on all three traces, at the cost of a larger buffer. We also found that collecting diagnostics could interrupt audio processing.
+![The 10 ms configuration kept 7.4 ms less audio queued and ran short by 556.8 ms, compared with 234.6 ms for 20 ms packets.](docs/figures/replay.svg)
 
-[Live results, replay and measurement checks](docs/CONTINUITY.md) · [Timing data](data/continuity/) · [Reproduce the chart](analysis/continuity.py)
+The two 20 ms runs used the same buffer and bitrate. All four runs finished without a pause or hardware underrun. The 10 ms configuration kept about 7 ms less audio queued but ran short by **2.4 times as much** as the 20 ms configuration. The chart averages two run medians for queue fill and two run totals for missing samples. A shortfall of 557 ms could span many small gaps.
 
-## How can playback run short with zero hardware underruns?
+The six runs with a 16 ms output buffer recorded **four pauses and three hardware underruns**. The [full twelve-run table](data/matched/summary.csv) includes both buffer sizes and a second bitrate. [Replay procedure](docs/MATCHED.md)
 
-The Galaxy S24 FE reported **zero hardware underruns and zero playback pauses** on four muted replay runs. Yet the player sometimes had too few decoded samples to fill a write. In the 10 ms configuration those shortages averaged 557 ms of audio over 12 seconds.
+## Does packet duration explain the difference?
 
-![At 20 ms, the queue averaged 53.4 ms and the shortfall was 234.6 ms. At 10 ms, the queue averaged 46.0 ms and the shortfall was 556.8 ms.](docs/figures/replay.svg)
+The phone changed its trimming and smoothing behavior with packet duration. To isolate one part of that comparison, we simulated a simpler player on four recorded arrival schedules. Each row below reuses one recording at six queue limits.
 
-The 10 ms configuration ran short by **2.4 times as much** as the 20 ms configuration. We replayed the same difficult stretch of Wi-Fi traffic twice per setting, with the same bitrate and output buffer. The queue bars average the two run medians. The shortfall bars average the two 12-second totals. A shortfall of 557 ms means the missing samples would take that long to play. The replay ran muted, so we couldn't judge how audible those gaps would be.
+![At equal limits, 10 ms batches had less missing audio in 22 comparisons and tied in two. At matched average fill, 17 favored 10 ms, two favored 20 ms and five lacked overlap.](docs/figures/occupancy.svg)
 
-[Replay procedure](docs/MATCHED.md) · [Individual runs](data/matched/summary.csv)
+At equal limits, 10 ms batches had fewer missing samples in 22 of 24 comparisons and tied in two. They also kept **more audio queued in all 24**. When we matched average fill by interpolation, 17 comparisons favored 10 ms and two favored 20 ms. Five had no match within the measured range. These comparisons share four recordings, so they cannot establish which packet duration will work best on another network.
 
-## What changed when we fixed the queue limit?
+[Fixed-limit simulation](docs/FIXED_BUDGET.md) · [Matching method](docs/BASELINE.md) · [All 24 comparisons](data/paired_audit.csv)
 
-The original player changed its trimming thresholds and smoothing rate with packet duration. We couldn't separate the effect of packet size from those policy changes. So we replayed four recorded arrival streams in a simpler simulation with six fixed limits and no adaptive controller.
+## Can an adaptive queue help?
 
-The result went the other way. At the same limit, 10 ms batches had **less missing audio in 22 of 24 comparisons** and tied in two. They also kept **more audio queued in all 24**. Those comparisons reuse four recordings. We still need to compare continuity at the same measured delay.
-
-[Fixed-budget results and assumptions](docs/FIXED_BUDGET.md) | [All comparisons](data/fixed_budget.csv)
-
-At similar **measured occupancy**, two comparisons reversed and five had no fair match. A separate simulation using the actual 10 and 20 ms streams found a large benefit from an adaptive limit on just one of the four recordings. [See the comparison and its limits](docs/BASELINE.md)
-
-## How often was the live queue smaller?
-
-On live Wi-Fi, the 10 ms stream had a smaller queue in **74 of 88 seconds**. The second run was close. In the third, the shorter packets had a smaller queue for 17 seconds out of 22, yet the player ran short by 795 ms against 257 ms for the longer packets.
-
-![One-second comparisons across four runs. The 10 ms stream had a smaller queue in 22, 14, 17 and 21 of the 22 windows in each run.](docs/figures/windows.svg)
-
-The two players ran together. Their output buffers could grow independently, and we raised the bitrate of the 10 ms stream halfway through the experiment. That's why we went back to the third run and replayed its timing with one player and fixed settings. [Live trial design and results](docs/DURATION.md)
-
-## Could we keep more samples after a stall?
-
-When the queue fills up, the player discards some audio to catch up. We tried discarding only the amount above the limit. On the same replay, that cut the shortfall by **56.5%**, but added **7.27 ms** to the queue. We'd set a limit of 4 ms. That increase nearly matched the original difference between configurations.
-
-[Trimming experiment](docs/MATCHED.md#follow-up-on-the-same-phone) · [Four follow-up runs](data/matched/clip/summary.csv)
-
-## Other findings
-
-| Experiment | What we measured |
-|---|---|
-| [Windows capture](docs/CAPTURE.md) | Mean packet age fell from 18.36 to 11.26 ms with shorter packets and event-driven capture. At 5 ms, packets still arrived in pairs because the device supplied 10 ms of audio at a time. |
-| [Chrome loopback](docs/EXPERIMENTS.md#browser-experiment) | Chrome accepted a request for zero buffering. The observed median stayed at 30 ms in all eight trials, including the four controls. |
-| [Phone speaker](docs/EXPERIMENTS.md#speaker-control) | With samples always available, an 8 ms output buffer ran twice for 15 seconds without an underrun. |
-| [Temporary reserve](docs/RESERVE.md) | During periodic stalls in a separate stress test, the shortfall fell from 527 to 37 ms over ten seconds. The queue grew by about 22 ms. |
-
-**Did the phone sound 7 ms faster?** We can't tell. The microphone added an unknown delay. The [full study](docs/README.md) explains what each clock measured and where the evidence stops.
+- **Recorded Wi-Fi traffic.** A [relative-delay policy](docs/BASELINE.md) substantially reduced missing audio on one of four recordings. The other three showed small differences in both directions.
+- **Synthetic stalls.** In a separate [BurstReserve stress test](docs/RESERVE.md), missing audio fell from 527 to 37 ms over ten seconds. The estimated queue grew by about 22 ms. We have yet to compare this controller with fixed limits at equal average fill.
+- **Listening pilot.** One listener reported almost no stuttering on Steady. The [three one-minute runs](docs/CONTINUITY.md) used two app builds in a fixed order. They cannot establish an audible improvement or end-to-end speaker delay.
 
 ## Run the analysis
 
-You'll need Python 3.10+ and a JDK 17+ with `java` and `javac` on your path.
+With Python 3.10+ and JDK 17+ on your path, run this from the repository root.
 
 ```sh
-git clone https://github.com/0Armin/audio-queue-lab.git
-cd audio-queue-lab
 python -B verify.py
 ```
 
-The check runs offline in a temporary directory. It compares regenerated results and figures with the files in this repository. No phone or Python packages are needed. See the [reproduction guide](docs/README.md#reproducing-the-work) for individual commands and hardware requirements.
+The verifier runs offline in a temporary directory, tests the controllers and compares regenerated tables and figures with the committed files. No phone or third-party Python packages are needed.
+
+**Hardware replication is separate.** The streaming player and diagnostic APK used in the phone trials are unpublished. The [public probes](probes/) cover individual stages. The [study guide](docs/README.md#reproducing-the-work) explains what you can repeat with each one.
 
 ## Credit and reuse
 

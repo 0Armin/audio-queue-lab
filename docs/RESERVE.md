@@ -30,6 +30,14 @@ The control is the player **with** the consecutive-empty-read bug fixed. Both co
 
 [The controller](../controller/BurstReserve.java) compares successive packet-ready times with RTP sample spacing. It accumulates excess delivery time, allows catch-up to reduce it, and leaks 1 ms/s to tolerate clock skew. When excess reaches 8 ms it remembers the peak for 1.5 s, then decays by 6 ms/s. It raises the existing reserve floor to at least the retained peak plus a write burst, capped at 44 ms. It raises the smoothed fill target ceiling by the same increment. The player can thus retain PCM after delayed packets arrive together. It cannot retroactively repair the first missed deadline.
 
+### When the reserve clears
+
+The controller assumes a 48 kHz RTP clock. It resets to the base target if arrival time moves backward, the gap exceeds 120 ms, the timestamp repeats, or the unsigned RTP step exceeds 4,800 samples (100 ms). A gap of exactly 120 ms or a step of exactly 4,800 samples passes that check. The next update uses the new arrival as its reference.
+
+A long Wi-Fi stall can therefore erase the reserve even if the stream continues. The controller cannot distinguish that case from a restart using only these two clocks. The [boundary tests](../controller/ReserveTest.java) document the current behavior. A different threshold needs a separate comparison that includes both real restarts and delayed bursts.
+
+The periodic test repeats a stall every 500 ms, well inside the 1.5 s hold time. The reserve can stay high between stalls. The observed reduction in missing samples may not carry over to isolated stalls or to a fixed queue with the same average fill.
+
 ## Design
 
 A single debug APK ran A, B, B, A on one Samsung SM-S721B. Output was double-muted on the phone speaker. Each run started fresh and scheduled 3,200 ten-millisecond CELT packets with a fixed input order. The first 200 packets warm up the decoder. No network, video or user audio enters this replay. Target times match across trials. Handler and decode jitter can still differ. The measurements are specific to this workload.

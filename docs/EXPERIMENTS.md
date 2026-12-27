@@ -45,7 +45,7 @@ A separate Wi-Fi pilot tested a Samsung SM-S721B. The native path sent encoded a
 
 The smallest queue came with the most underruns. Moving from 10 ms to 5 ms packets reduced the median queue estimate by 1.96 ms while increasing the observed underrun count from 79 to 90. Single windows cannot establish causality. No native mode achieved a median under 20 ms.
 
-Each row summarizes one nominal 30-second tone window. The [pilot data](../data/android-pilot.csv) also includes zero-input windows and an anomalous browser transition run with a 627.28 ms median. The browser control above was collected after restarting with browser playback selected. The native implementation and original sender are outside this dataset release. You can reproduce the pilot summaries here. Repeating the live Android trials requires a separate implementation.
+Each row summarizes one nominal 30-second tone window. The [pilot data](../data/android-pilot.csv) also includes zero-input windows and an anomalous browser transition run with a 627.28 ms median. Of the 30 transition tone rows, 28 have buffer estimates. The rows at 0.0 and 1012.9 ms have empty buffer fields and contribute nothing to the median. The browser control above was collected after restarting with browser playback selected. The native implementation and original sender are outside this dataset release. You can reproduce the pilot summaries here. Repeating the live Android trials requires a separate implementation.
 
 ## Speaker control
 

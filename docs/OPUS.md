@@ -16,7 +16,7 @@ The model assumes 40 header bytes per packet for IPv4, UDP and RTP combined. It 
 
 ## Waveform fidelity
 
-Signal-to-noise ratio in dB after compensating for measured lag. Higher values indicate closer sample reconstruction. These synthetic probes cannot establish listener preferences.
+Signal-to-noise ratio in dB after compensating for measured lag. Higher values indicate closer sample reconstruction. A phase shift or a change in spectral shape can increase sample error even when a listener barely notices it. Use these numbers to compare waveform reconstruction. We did not measure perceived quality.
 
 | Packet and codec rate | Harmonic sweep | Filtered noise | Transients |
 |---|---:|---:|---:|

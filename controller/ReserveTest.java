@@ -6,7 +6,35 @@ public final class ReserveTest {
         return reserve.update(ms*1000000L, ts&0xffffffffL, 6, 4);
     }
 
+    private static void checkDiscontinuities() {
+        BurstReserve r = new BurstReserve();
+        // Exactly 120 ms of wall time still counts as a continuous stream.
+        assert feed(r, 0, 0) == 6;
+        assert feed(r, 120, 480) == 44;
+
+        // A stall just over the threshold clears the held peak even when
+        // the next packet is in sequence. Subsequent bursts can rebuild it.
+        assert r.update(240_000_001L, 960, 6, 4) == 6;
+        assert feed(r, 250, 1440) == 6;
+        assert feed(r, 290, 1920) > 33;
+        assert feed(r, 590, 2400) == 6;
+
+        // At 48 kHz, a 100 ms media step retains the peak. One more
+        // sample is a discontinuity regardless of the arrival interval.
+        float held = feed(r, 630, 2880);
+        assert held > 33;
+        assert feed(r, 640, 2880 + 4800) == held;
+        assert feed(r, 650, 2880 + 4800 + 4801) == 6;
+
+        assert feed(r, 690, 12961) > 33;
+        assert feed(r, 700, 12961) == 6; // duplicate RTP timestamp
+        assert feed(r, 740, 13441) > 33;
+        assert feed(r, 739, 13921) == 6; // backward arrival clock
+        assert feed(r, 749, 14401) == 6;
+    }
+
     public static void main(String[] args) {
+        checkDiscontinuities();
         BurstReserve r = new BurstReserve();
         // Continuous 10 ms arrivals through RTP wraparound.
         long base = 0xffffff00L;

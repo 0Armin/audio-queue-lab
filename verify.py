@@ -23,7 +23,7 @@ STUDIES = {
     'wifi_plot': ['docs/figures/wifi.svg'],
     'fixed_budget': ['data/fixed_budget.csv', 'data/fixed_phases.csv'],
     'baseline': ['data/policies.csv', 'data/overlap.csv', 'data/paired_audit.csv'],
-    'overview': ['docs/figures/replay.svg', 'docs/figures/windows.svg'],
+    'overview': ['docs/figures/replay.svg', 'docs/figures/occupancy.svg', 'docs/figures/windows.svg'],
 }
 
 
