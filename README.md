@@ -3,9 +3,21 @@
 [![Reproduce results](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml)
 [Study guide](docs/README.md) · [Data](data/) · [Reproduce](#run-the-analysis) · [Cite](CITATION.cff)
 
-> We cut [Windows capture and encoding delay](docs/CAPTURE.md) by **39%** on average, from 18.36 to 11.26 ms.
+> We cut [Windows capture and encoding delay](docs/CAPTURE.md) by **39%** on average and measured **68–85% less missing audio** with adaptive buffering in [three Wi-Fi trials](docs/WIFI.md).
 
 When you stream audio from a PC to a phone, the phone keeps a little sound ready to play in case the next packet arrives late. A larger buffer can cover longer gaps between packets, but it also adds delay. How much is worth keeping?
+
+## How much did extra buffering help?
+
+We sent the same packets to two players on one phone. After a late packet, one player temporarily kept more audio in reserve. We measured how much audio was missing at playback time over [42 seconds per trial](docs/WIFI.md#sender-pacing-and-repeat-measurements).
+
+| Wi-Fi trial | Missing without reserve | Missing with reserve | Reduction | Extra audio buffered (median) |
+|---|---:|---:|---:|---:|
+| 1 | 835 ms | 129 ms | 84.6% | 7.4 ms |
+| 2 | 814 ms | 165 ms | 79.7% | 13.1 ms |
+| 3 | 297 ms | 94 ms | 68.4% | 5.1 ms |
+
+The reserve helped in all three trials, but it added **5–13 ms of buffering**. Both players still paused once in the second trial. These were audio-only tests on one Wi-Fi network.
 
 ## Native audio on Android
 
@@ -27,7 +39,10 @@ The live tests ran at different times. We also simulated both settings using the
 
 | What we tried | What happened |
 |---|---|
-| [Preparing audio on Windows](docs/CAPTURE.md) | We switched from 20 to 10 ms chunks and let Windows tell us when each chunk was ready. At 5 ms, chunks arrived in pairs and mean delay fell by less than 0.1 ms. |
+| [Preparing audio on Windows](docs/CAPTURE.md) | Switching from 20 to 10 ms chunks and letting Windows signal when they were ready cut average capture and encoding delay from **18.36 to 11.26 ms**. At 5 ms, chunks still arrived in pairs. |
+| [Spacing packets on Windows](docs/WIFI.md#sender-pacing-and-repeat-measurements) | With a finer timer, the median gap between sends went from **15.14 ms** in the first trial to the intended **10.00 ms** in both repeats. |
+| [Preventing premature pauses](docs/STARVATION.md#phone-replay) | The player used to count unrelated gaps as one long shortage. We recorded **29 premature pauses** across two stress tests. Counting only consecutive gaps brought that to **zero** across two repeats. |
+| [Checking the simulation against the phone](docs/TRACE_CHECK.md) | We checked the player with the reserve over 126 one-second intervals from the three Wi-Fi trials. Modeling pauses and restarts cut the average absolute error in estimated missing audio from **1.56 to 1.07 ms** per interval. |
 | [Asking Chrome to skip buffering](docs/EXPERIMENTS.md#browser-experiment) | Chrome accepted the request. The median buffer stayed at **30 ms** in all eight tests, with or without the request. |
 | [Streaming over Wi-Fi](docs/DURATION.md) | The phone buffered less audio with 10 ms packets in **74 of 88 seconds** we compared. In one run, the 10 ms stream had three times as much missing audio. |
 | [Testing the speaker alone](docs/EXPERIMENTS.md#speaker-control) | Android reported **zero hardware underruns** in two 15-second tests using a local tone and an 8 ms buffer. |
