@@ -3,28 +3,28 @@
 [![Reproduce results](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/0Armin/audio-queue-lab/actions/workflows/verify.yml)
 [Study guide](docs/README.md) · [Data](data/) · [Reproduce](#run-the-analysis) · [Cite](CITATION.cff)
 
-> We cut [Windows capture and encoding delay](docs/CAPTURE.md) by **39%** on average, from 18.36 to 11.26 ms. In a separate [one-minute phone test](docs/CONTINUITY.md), our listener heard almost no stuttering.
+> We cut [Windows capture and encoding delay](docs/CAPTURE.md) by **39%** on average, from 18.36 to 11.26 ms. In [separate one-minute Android tests](docs/CONTINUITY.md), the player ran short of audio in **6 of 48 intervals with Steady** and **15 of 48 with Auto**.
 
-When you stream audio from a PC to a phone, the phone keeps a little sound ready to play in case the next packet arrives late. That buffer buys smoother playback at the cost of extra delay. How much is worth keeping?
+When you stream audio from a PC to a phone, the phone keeps a little sound ready to play in case the next packet arrives late. A larger buffer can cover longer gaps between packets, but it also adds delay. How much is worth keeping?
 
 ## What worked on the phone
 
-On a Galaxy S24 FE, our **Steady** setting kept about **6 ms more audio** ready to play than Auto. The listener found the delay comfortable. What surprised us was how little the total amount of missing audio changed.
+On a Galaxy S24 FE, Steady kept **6 ms more audio** ready to play than Auto at the median (40 ms versus 34 ms). The player recorded **152 ms of missing audio** with Steady and **165 ms** with Auto.
 
 ![Missing audio in three one-minute tests. Steady ran short in 6 intervals, Auto in 15 and Adaptive in 17.](docs/figures/continuity.svg)
 
-We divided each minute into 48 equal intervals. With Auto, the player ran short in **15 intervals**. With Steady, it ran short in **6**. The total fell from 165 to 152 ms, and most of Steady's missing audio came from one interval. The chart shows when the player ran short. It can't tell us how many hiccups someone heard.
+Each bar covers about 1.25 seconds. One interval accounted for 94 of Steady's 152 ms of missing audio. An interval can contain several gaps, so these counts cannot tell us how many interruptions were audible.
 
-Those were separate runs with one listener. To give both settings the same network conditions, we also replayed the recorded packet timings in a simulation. **Steady reduced the amount of missing audio on all three recordings.** [Phone tests and simulation](docs/CONTINUITY.md)
+The live tests ran at different times. We also simulated both settings using the same packet timings from each run. **Steady averaged less missing audio than Auto on all three recordings.** [Phone tests and simulation](docs/CONTINUITY.md)
 
 ## Where we found room to improve
 
 | What we tried | What happened |
 |---|---|
-| [Preparing audio on Windows](docs/CAPTURE.md) | We switched from 20 to 10 ms chunks and let Windows tell us when each chunk was ready. Going to 5 ms barely helped because the chunks arrived in pairs. |
+| [Preparing audio on Windows](docs/CAPTURE.md) | We switched from 20 to 10 ms chunks and let Windows tell us when each chunk was ready. At 5 ms, chunks arrived in pairs and mean delay fell by less than 0.1 ms. |
 | [Asking Chrome to skip buffering](docs/EXPERIMENTS.md#browser-experiment) | Chrome accepted the request. The median buffer stayed at **30 ms** in all eight tests, with or without the request. |
 | [Streaming over Wi-Fi](docs/DURATION.md) | The phone buffered less audio with 10 ms packets in **74 of 88 seconds** we compared. In one run, the 10 ms stream had three times as much missing audio. |
-| [Testing the speaker alone](docs/EXPERIMENTS.md#speaker-control) | With a steady supply of audio, an **8 ms buffer** was enough to play a local tone without interruption in two short tests. |
+| [Testing the speaker alone](docs/EXPERIMENTS.md#speaker-control) | Android reported **zero hardware underruns** in two 15-second tests using a local tone and an 8 ms buffer. |
 | [Keeping more audio after a delay](docs/MATCHED.md#follow-up-on-the-same-phone) | One change cut missing audio by **56.5%** in a replay, but added 7.27 ms of buffering. That exceeded our 4 ms budget. |
 
 We also caught [our own measurement code](docs/CONTINUITY.md#the-act-of-measuring-changed-the-workload) preparing reports in a way that could block playback. We moved that work off the audio thread. Fewer gaps lined up with reports afterward, though the network traffic and PC software also changed.
